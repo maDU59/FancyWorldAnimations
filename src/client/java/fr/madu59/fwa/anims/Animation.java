@@ -1,5 +1,7 @@
 package fr.madu59.fwa.anims;
 
+import fr.madu59.fwa.api.animations.SwingDriver;
+import fr.madu59.fwa.api.animations.SwingDrivers;
 import fr.madu59.fwa.rendering.AnimationBlockData;
 import fr.madu59.fwa.rendering.AnimationRenderingContext;
 import fr.madu59.fwa.utils.Curves;
@@ -10,6 +12,7 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import org.jspecify.annotations.Nullable;
 
 public class Animation {
 
@@ -26,6 +29,7 @@ public class Animation {
     protected boolean removalApproved = false;
     protected AABB boundingBox;
     protected int cachedLight = -1;
+    private SwingDriver swingDriver = null;
 
     protected boolean isOcclusionCulled = false;
     protected AnimationBlockData defaultAnimationBlockData;
@@ -193,5 +197,10 @@ public class Animation {
 
     public void clearModelCache() {
         updateModel();
+    }
+
+    public SwingDriver getSwingDriver() {
+        if(this.swingDriver == null) this.swingDriver = SwingDrivers.getDriver();
+        return this.swingDriver;
     }
 }

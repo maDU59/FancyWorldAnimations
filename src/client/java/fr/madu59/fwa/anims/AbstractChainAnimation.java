@@ -142,7 +142,7 @@ public abstract class AbstractChainAnimation extends Animation {
     }
 
     public void animate(AnimationRenderingContext context) {
-        if(SwingDrivers.getSwing(position, defaultState, context.getNowTick(), swing)){
+        if(SwingDrivers.getSwing(position, defaultState, context.getNowTick(), swing, this)){
             this.tiltX = swing.tiltX;
             this.tiltZ = swing.tiltZ;
             this.spin = swing.spin;
