@@ -20,7 +20,6 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -174,7 +173,7 @@ public abstract class AbstractChainAnimation extends Animation {
             poseStack.translate(0.5F, chainCount, 0.5F);
             for (int index = chainCount - 1; index >= 0; --index) {
                 float t = (float)(chainCount - index) / (float)chainCount;
-                t = Mth.clamp(t, 0.0F, 1.0F);
+                t = Math.clamp(t, 0.0F, 1.0F);
                 float targetFactor = Curves.smooth(t);
                 float deltaFactor = targetFactor - prevFactor;
                 prevFactor = targetFactor;

@@ -1,2 +1,2 @@
 # What's new:
-- Added CPU back face culling, improving performance when rendering animations
+- Improved swinging animations API for wind simulation mods
