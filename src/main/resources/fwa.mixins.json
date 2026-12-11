@@ -15,6 +15,7 @@
 		"blockentity.renderer.bell.BellRendererMixin",
 		"blockentity.renderer.lectern.LecternRendererMixin",
 		"compat.sodium.BlockRendererMixin",
+		"compat.embeddium.BlockRenderContextMixin",
 		"compat.iris.ShadowRendererMixin",
 		"compat.scholar.ChiseledBookShelfBlockEntityMixin",
 		"compat.scholar.ColoredBookModelMixin",

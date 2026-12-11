@@ -16,6 +16,9 @@ public class ModCompatPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".sodium.")) {
             return PlatformHelper.isModLoaded("sodium") || PlatformHelper.isModLoaded("embeddium");
         }
+        if (mixinClassName.contains(".embeddium.")) {
+            return PlatformHelper.isModLoaded("embeddium");
+        }
         if (mixinClassName.contains(".iris.")) {
             return PlatformHelper.isModLoaded("iris") || PlatformHelper.isModLoaded("oculus");
         }
