@@ -30,7 +30,7 @@ public class ComposterAnimation extends Animation{
     @Override
     public void updateModel(){
         model = Minecraft.getInstance().getBlockRenderer().getBlockModel(newState);
-        random = RandomSource.create(newState.getSeed(position));
+        random = RandomSource.create();
     }
 
     @Override
@@ -63,16 +63,16 @@ public class ComposterAnimation extends Animation{
 
         int light = getLight();
 
-        renderFilteredQuads(poseStack, model.getQuads(newState, null, random), false, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(newState.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(newState, dir, random), false, light);
         }
 
         float dy = getPosition(context.getNowTick(), getHeight(newState), getHeight(oldState));
         poseStack.translate(0,dy,0);
 
-        renderFilteredQuads(poseStack, model.getQuads(newState, null, random), true, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(newState.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(newState, dir, random), true, light);
         }
     }

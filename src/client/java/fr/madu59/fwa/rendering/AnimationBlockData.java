@@ -5,6 +5,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class AnimationBlockData {
     private final BlockState state;
+    private final BlockPos pos;
     private final int x;
     private final int y;
     private final int z;
@@ -17,6 +18,7 @@ public class AnimationBlockData {
 
     public AnimationBlockData(BlockState state, BlockPos pos, int light, boolean shaded){
         this.state = state;
+        this.pos = pos;
         this.x = pos.getX();
         this.y = pos.getY();
         this.z = pos.getZ();
@@ -26,6 +28,10 @@ public class AnimationBlockData {
 
     public boolean isShaded(){
         return shaded;
+    }
+
+    public BlockPos getPos(){
+        return pos;
     }
 
     public int getPosX(){
@@ -46,5 +52,9 @@ public class AnimationBlockData {
 
     public int getLight(){
         return light;
+    }
+
+    public int getLightEmission(){
+        return state.getLightEmission();
     }
 }
