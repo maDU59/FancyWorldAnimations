@@ -76,8 +76,7 @@ public class CampfireAnimation extends Animation{
         
         int light = getLight();
 
-        renderFilteredQuads(poseStack, part.getQuads(null), false, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
             renderFilteredQuads(poseStack, part.getQuads(dir), false, light);
         }
 
@@ -94,8 +93,7 @@ public class CampfireAnimation extends Animation{
         poseStack.scale(scaleXZ,scaleY,scaleXZ);
         poseStack.translate(-0.5f,-1f/16f,-0.5f);
 
-        renderFilteredQuads(poseStack, part.getQuads(null), true, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
             renderFilteredQuads(poseStack, part.getQuads(dir), true, light);
         }
     }
