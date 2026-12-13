@@ -70,16 +70,14 @@ public class ComposterAnimation extends Animation{
         int light = getLight();
 
         for(BlockModelPart part: parts){
-            renderFilteredQuads(poseStack, part.getQuads(null), false, light);
-            for(Direction dir : Direction.values()){
+            for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
                 renderFilteredQuads(poseStack, part.getQuads(dir), false, light);
             }
 
             float dy = getPosition(context.getNowTick(), getHeight(newState), getHeight(oldState));
             poseStack.translate(0,dy,0);
 
-            renderFilteredQuads(poseStack, part.getQuads(null), true, light);
-            for(Direction dir : Direction.values()){
+            for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
                 renderFilteredQuads(poseStack, part.getQuads(dir), true, light);
             }
         }
