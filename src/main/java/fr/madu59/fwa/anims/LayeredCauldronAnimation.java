@@ -47,7 +47,7 @@ public class LayeredCauldronAnimation extends Animation{
             isInverted = false;
         }
 
-        random = RandomSource.create(newBlockState.getSeed(position));
+        random = RandomSource.create();
         model = Minecraft.getInstance().getBlockRenderer().getBlockModel(newBlockState);
     }
 
@@ -85,16 +85,16 @@ public class LayeredCauldronAnimation extends Animation{
 
         int light = getLight();
 
-        renderFilteredQuads(poseStack, model.getQuads(newState, null, random), false, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(newState.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(newState, dir, random), false, light);
         }
 
         float dy = getPosition(context.getNowTick(), getHeight(newBlockState), getHeight(oldBlockState));
         poseStack.translate(0,dy,0);
 
-        renderFilteredQuads(poseStack, model.getQuads(newState, null, random), true, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(newState.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(newState, dir, random), true, light);
         }
     }

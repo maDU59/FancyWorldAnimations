@@ -90,8 +90,8 @@ public class EndPortalFrameAnimation extends Animation{
             if(ModCompat.isEndRemasteredLoaded() && EndRemasteredCompat.isEndRemasteredPortal(defaultState)){
                 if(EndRemasteredCompat.renderEndPortalFrameAnimation(context, poseStack, position, light)) return;
             }
-            renderFilteredQuads(poseStack, eyeModel.getQuads(eyeState, null, eyeRandom), true, light, 1f, 1f, 1f, 1f);
-            for(Direction dir : Direction.values()){
+            for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+                eyeRandom.setSeed(eyeState.getSeed(position));
                 renderFilteredQuads(poseStack, eyeModel.getQuads(eyeState, dir, eyeRandom), true, light, 1f, 1f, 1f, 1f);
             }
 
@@ -100,8 +100,8 @@ public class EndPortalFrameAnimation extends Animation{
             float time = (float)(context.getNowTick() - this.startTick);
             float alpha = 0.1f + Math.abs((float)Math.sin(time * 0.07)) * 0.3f;
 
-            renderFilteredQuads(poseStack, eyeModel.getQuads(eyeState, null, eyeRandom), true, light, 0f, 1f, 0f, alpha);
-            for(Direction dir : Direction.values()){
+            for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+                eyeRandom.setSeed(eyeState.getSeed(position));
                 renderFilteredQuads(poseStack, eyeModel.getQuads(eyeState, dir, eyeRandom), true, light, 0f, 1f, 0f, alpha);
             }
 
