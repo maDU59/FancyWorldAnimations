@@ -68,8 +68,8 @@ public class RepeaterAnimation extends Animation{
         Direction facing = defaultState.getValue(BlockStateProperties.HORIZONTAL_FACING);
         int light = getLight();
 
-        renderFilteredQuads(poseStack, model.getQuads(defaultState, null, random), false, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(defaultState.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(defaultState, dir, random), false, light);
         }
 
@@ -78,8 +78,8 @@ public class RepeaterAnimation extends Animation{
         if (facing.getAxis() == Axis.X) poseStack.translate(dx,0,0);
         else poseStack.translate(0,0,dx);
 
-        renderFilteredQuads(poseStack, model.getQuads(defaultState, null, random), true, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(defaultState.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(defaultState, dir, random), true, light);
         }
     }

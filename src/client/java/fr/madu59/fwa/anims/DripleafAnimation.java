@@ -32,7 +32,7 @@ public class DripleafAnimation extends Animation{
 
     @Override
     public void updateModel(){
-        random = RandomSource.create(newState.getSeed(position));
+        random = RandomSource.create();
         model = Minecraft.getInstance().getBlockRenderer().getBlockModel(newState);
     }
 
@@ -71,8 +71,8 @@ public class DripleafAnimation extends Animation{
 
         int light = getLight();
 
-        renderFilteredQuads(poseStack, model.getQuads(newState, null, random), false, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(newState.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(newState, dir, random), false, light);
         }
 
@@ -92,8 +92,8 @@ public class DripleafAnimation extends Animation{
         poseStack.mulPose(Axis.YP.rotationDegrees(-yRot));
         poseStack.translate(-0.5, -0.5, -0.5);
 
-        renderFilteredQuads(poseStack, model.getQuads(newState, null, random), true, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(newState.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(newState, dir, random), true, light);
         }
     }
