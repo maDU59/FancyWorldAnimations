@@ -42,17 +42,17 @@ public class LeverAnimation extends Animation{
     @Override
     public void updateModel(){
 
-        random = RandomSource.create(defaultState.getSeed(position));
+        random = RandomSource.create();
         model = Minecraft.getInstance().getBlockRenderer().getBlockModel(defaultState);
 
         facing = defaultState.getValue(BlockStateProperties.HORIZONTAL_FACING);
         face = defaultState.getValue(BlockStateProperties.ATTACH_FACE);
 
         List<BakedQuad> quads = new ArrayList<>();
-        for (Direction dir : Direction.values()) {
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(defaultState.getSeed(position));
             quads.addAll(model.getQuads(defaultState, dir, random));
         }
-        quads.addAll(model.getQuads(defaultState, null, random));
 
         lever = splitLeverQuads(quads, facing, face);
     }
