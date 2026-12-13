@@ -14,10 +14,12 @@ public class DefaultSwingDriver implements SwingDriver{
 
     public boolean getSwing(BlockPos position, BlockState state, double nowTick, HangingSwing swing){
         float speed = 0.1f * SettingsManager.SWINGING_SPEED.getValue();
-        if(nowTick != lastNowTick) {
-            this.updateWeatherEffect();
-            lastNowTick = nowTick;
-        }
+
+        double deltaTime = nowTick - lastNowTick;
+        lastNowTick = nowTick;
+
+        this.updateWeatherEffect(deltaTime);
+
         float posOffset = (position.getX() * 0.6f) + (position.getZ() * 0.6f);
         float uniqueTime = ((float)nowTick + effects) * speed + posOffset;
 
@@ -30,13 +32,12 @@ public class DefaultSwingDriver implements SwingDriver{
         return true;
     }
 
-    private void updateWeatherEffect(){
+    private void updateWeatherEffect(double deltaTime){
         Level level = Minecraft.getInstance().level;
         if(level != null && SettingsManager.SWINGING_WEATHER_STATE.getValue()){
             float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
-            float frameTime = Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks();
-            effects += level.getRainLevel(partialTick) * frameTime;
-            effects += level.getThunderLevel(partialTick) * frameTime;
+            effects += level.getRainLevel(partialTick) * (float) deltaTime;
+            effects += level.getThunderLevel(partialTick) * (float) deltaTime;
         }
     }
 }

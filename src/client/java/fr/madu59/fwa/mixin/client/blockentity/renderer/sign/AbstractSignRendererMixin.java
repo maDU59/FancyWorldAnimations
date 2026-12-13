@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import fr.madu59.fwa.FancyWorldAnimationsClient;
 import fr.madu59.fwa.api.animations.HangingSwing;
+import fr.madu59.fwa.api.animations.SwingDriver;
 import fr.madu59.fwa.api.animations.SwingDrivers;
 import fr.madu59.fwa.config.SettingsManager;
 import net.minecraft.client.model.Model;
@@ -18,9 +19,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(AbstractSignRenderer.class)
 public abstract class AbstractSignRendererMixin {
+
+    @Unique
+    SwingDriver driver = SwingDrivers.getDriver();
 
     @WrapMethod(method = "renderSignWithText")
     public void fwa$submitSignWithText(SignBlockEntity blockEntity, PoseStack poseStack, MultiBufferSource multiBufferSource, int i, int j, BlockState blockState, SignBlock signBlock, WoodType woodType, Model model, Operation<Void> original) {
@@ -28,7 +33,7 @@ public abstract class AbstractSignRendererMixin {
         if(SettingsManager.HANGING_SIGN_STATE.getValue()){
             if(blockEntity.getBlockState().getBlock() instanceof CeilingHangingSignBlock) {
                 HangingSwing swing = new HangingSwing();
-                if(SwingDrivers.getSwing(blockEntity.getBlockPos(), blockEntity.getBlockState(), FancyWorldAnimationsClient.getPartialTick(), swing)){
+                if(driver.getSwing(blockEntity.getBlockPos(), blockEntity.getBlockState(), FancyWorldAnimationsClient.getPartialTick(), swing)){
                     float signRotation = RotationSegment.convertToDegrees(blockEntity.getBlockState().getValue(CeilingHangingSignBlock.ROTATION));
 
                     poseStack.translate(0.5, 1.0, 0.5);
