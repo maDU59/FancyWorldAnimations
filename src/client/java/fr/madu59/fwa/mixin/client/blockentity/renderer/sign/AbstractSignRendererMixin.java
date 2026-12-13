@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import fr.madu59.fwa.FancyWorldAnimationsClient;
 import fr.madu59.fwa.api.animations.HangingSwing;
+import fr.madu59.fwa.api.animations.SwingDriver;
 import fr.madu59.fwa.api.animations.SwingDrivers;
 import fr.madu59.fwa.config.SettingsManager;
 import fr.madu59.fwa.rendering.blockentity.sign.SignRenderStateExt;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -29,12 +31,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractSignRenderer.class)
 public abstract class AbstractSignRendererMixin {
 
+    @Unique
+    SwingDriver driver = SwingDrivers.getDriver();
+
     @Inject(method = "extractRenderState", at = @At("RETURN"))
     public void fwa$extractRenderState(SignBlockEntity blockEntity, SignRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.CrumblingOverlay breakProgress, CallbackInfo ci) {
         if (state instanceof SignRenderStateExt ext) {
             if(blockEntity.getBlockState().getBlock() instanceof CeilingHangingSignBlock){
                 HangingSwing fwa$swing = new HangingSwing();
-                if(SwingDrivers.getSwing(blockEntity.getBlockPos(), blockEntity.getBlockState(), FancyWorldAnimationsClient.getPartialTick(), fwa$swing)){
+                if(driver.getSwing(blockEntity.getBlockPos(), blockEntity.getBlockState(), FancyWorldAnimationsClient.getPartialTick(), fwa$swing)){
                     ext.fwa$setSwing(fwa$swing);
                     ext.fwa$setDirection(blockEntity.getBlockState().getValue(CeilingHangingSignBlock.ROTATION));
                     return;

@@ -50,10 +50,9 @@ public class FenceGateAnimation extends Animation{
         BlockModelPart part = parts.get(0);
 
         List<BakedQuad> quads = new ArrayList<>();
-        for (Direction dir : Direction.values()) {
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
             quads.addAll(part.getQuads(dir));
         }
-        quads.addAll(part.getQuads(null));
         fenceGate = splitFenceGateQuads(quads, facing);
     }
 
