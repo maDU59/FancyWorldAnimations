@@ -36,10 +36,9 @@ public class AnimationRenderer {
     private static float topShade = 0;
     private static float ZShade = 0;
     private static float XShade = 0;
-    private static final Direction[] DIRECTIONS_WITH_NULL = {
+    public static final Direction[] DIRECTIONS_WITH_NULL = {
         null, Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST
     };
-    private static final Direction[] DIRECTIONS = Direction.values();
     private static final Map<RenderType, QuadBatch> buffers = new HashMap<>();
     private static AnimationRenderingContext context;
 
