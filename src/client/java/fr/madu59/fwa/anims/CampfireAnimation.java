@@ -33,7 +33,7 @@ public class CampfireAnimation extends Animation{
         if (oldIsOpen) state = oldState;
         else state = newState;
         model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
-        random = RandomSource.create(state.getSeed(position));
+        random = RandomSource.create();
     }
 
     @Override
@@ -68,8 +68,8 @@ public class CampfireAnimation extends Animation{
         
         int light = getLight();
 
-        renderFilteredQuads(poseStack, model.getQuads(state, null, random), false, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(state.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(state, dir, random), false, light);
         }
 
@@ -86,8 +86,8 @@ public class CampfireAnimation extends Animation{
         poseStack.scale(scaleXZ,scaleY,scaleXZ);
         poseStack.translate(-0.5f,-1f/16f,-0.5f);
 
-        renderFilteredQuads(poseStack, model.getQuads(state, null, random), true, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+            random.setSeed(state.getSeed(position));
             renderFilteredQuads(poseStack, model.getQuads(state, dir, random), true, light);
         }
     }

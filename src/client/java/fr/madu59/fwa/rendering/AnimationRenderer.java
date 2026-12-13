@@ -7,6 +7,7 @@ import java.util.Map;
 
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.BlockPos;
 import org.joml.Matrix3fc;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -38,7 +39,7 @@ public class AnimationRenderer {
     private static float ZShade = 0;
     private static float XShade = 0;
     private static boolean shouldShade = true;
-    private static final Direction[] DIRECTIONS_WITH_NULL = {
+    public static final Direction[] DIRECTIONS_WITH_NULL = {
         null, Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST
     };
     private static final Direction[] DIRECTIONS = Direction.values();
@@ -63,7 +64,9 @@ public class AnimationRenderer {
     }
 
     public static void renderModel(PoseStack.Pose pose, BakedModel model, float a, float r, float g, float b, int light, AnimationBlockData blockData, RandomSource random, BlockState blockState){
+        long seed = blockState.getSeed(blockData.getPos());
         for (int j = 0; j < DIRECTIONS_WITH_NULL.length; j++){
+            random.setSeed(seed);
             List<BakedQuad> quads = model.getQuads(blockState, DIRECTIONS_WITH_NULL[j], random);
             int n = quads.size();
             if (n == 0) continue;
@@ -122,9 +125,10 @@ public class AnimationRenderer {
         }
     }
 
-    public static BakedQuad[] flattenModel(BakedModel model, BlockState state, RandomSource random){
+    public static BakedQuad[] flattenModel(BakedModel model, BlockState state, RandomSource random, BlockPos position){
         List<BakedQuad> quads = new ArrayList<>();
         for(int j = 0; j < DIRECTIONS_WITH_NULL.length; j++){
+            random.setSeed(state.getSeed(position));
             quads.addAll(model.getQuads(state, DIRECTIONS_WITH_NULL[j], random));
         }
         return quads.toArray(new BakedQuad[0]);
