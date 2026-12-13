@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import fr.madu59.fwa.compat.ModCompat;
+import fr.madu59.fwa.utils.Backport;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -162,9 +163,9 @@ public class AnimationRenderer {
         float t0y = mat.m31();
         float t0z = mat.m32();
 
-        Vector3fc p0 = bakedQuad.position0();
-        Vector3fc p1 = bakedQuad.position1();
-        Vector3fc p2 = bakedQuad.position2();
+        Vector3fc p0 = Backport.getPos(bakedQuad, 0);
+        Vector3fc p1 = Backport.getPos(bakedQuad, 1);
+        Vector3fc p2 = Backport.getPos(bakedQuad, 2);
 
         float x0 = p0.x();
         float y0 = p0.y();

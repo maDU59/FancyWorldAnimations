@@ -17,7 +17,6 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import org.jspecify.annotations.Nullable;
 
 public class Animation {
 
