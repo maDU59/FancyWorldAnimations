@@ -29,7 +29,7 @@ public class ButtonAnimation extends Animation{
 
     @Override
     public void updateModel(){
-        random = RandomSource.create(defaultState.getSeed(position));
+        random = RandomSource.create();
         model = Minecraft.getInstance().getBlockRenderer().getBlockModel(defaultState);
     }
 

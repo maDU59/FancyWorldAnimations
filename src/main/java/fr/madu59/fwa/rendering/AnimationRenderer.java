@@ -8,17 +8,17 @@ import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.ChunkRenderTypeSet;
 import net.minecraftforge.client.model.data.ModelData;
-import org.joml.Vector3f;
 import java.util.Map;
 
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.resources.model.BakedModel;
-import org.joml.Matrix3fc;
+import net.minecraft.core.BlockPos;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import fr.madu59.fwa.compat.ModCompat;
+import fr.madu59.fwa.utils.Backport;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -32,6 +32,7 @@ import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import org.joml.*;
 
 public class AnimationRenderer {
 
@@ -40,12 +41,12 @@ public class AnimationRenderer {
     private static float ZShade = 0;
     private static float XShade = 0;
     private static boolean shouldShade = true;
-    private static final Direction[] DIRECTIONS_WITH_NULL = {
+    public static final Direction[] DIRECTIONS_WITH_NULL = {
         null, Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST
     };
-    private static final Direction[] DIRECTIONS = Direction.values();
     private static final Map<RenderType, QuadBatch> buffers = new HashMap<>();
     private static MultiBufferSource bufferSource;
+    private static AnimationRenderingContext context;
     private static ClientLevel level;
 
     private static final float INVISIBLE_SCALE_VALUE = 0.0002f;
@@ -58,7 +59,7 @@ public class AnimationRenderer {
             ZShade = level.getShade(Direction.NORTH, true);
             XShade = level.getShade(Direction.EAST, true);
         }
-        shouldShade = !context.isShadow();
+        AnimationRenderer.context = context;
         bufferSource = context.getBufferSource();
         level = Minecraft.getInstance().level;
         for(QuadBatch batch: buffers.values()){
@@ -67,8 +68,10 @@ public class AnimationRenderer {
     }
 
     public static void renderModel(PoseStack.Pose pose, BakedModel model, float a, float r, float g, float b, int light, AnimationBlockData blockData, RandomSource random, BlockState blockState){
+        long seed = blockState.getSeed(blockData.getPos());
         blockData.setRenderTypes(model.getRenderTypes(blockData.getBlockState(), level.random, ModelData.EMPTY));
         for (int j = 0; j < DIRECTIONS_WITH_NULL.length; j++){
+            random.setSeed(seed);
             List<BakedQuad> quads = model.getQuads(blockState, DIRECTIONS_WITH_NULL[j], random);
             int n = quads.size();
             if (n == 0) continue;
@@ -91,6 +94,9 @@ public class AnimationRenderer {
         if(a <= 0.0f){
             return;
         }
+
+        if(shouldBeCulled(pose, bakedQuad)) return;
+
         Vector3f dir = bakedQuad.getDirection().step();
         float shade = blockData.isShaded()? getShade(dir.x(), dir.y(), dir.z(), pose) : 1.0f;
         int color = FastColor.ARGB32.color(Mth.floor(a * 255.0F),Mth.floor(r*shade * 255.0F),Mth.floor(g*shade * 255.0F),Mth.floor(b*shade * 255.0F));
@@ -142,16 +148,17 @@ public class AnimationRenderer {
         }
     }
 
-    public static BakedQuad[] flattenModel(BakedModel model, BlockState state, RandomSource random){
+    public static BakedQuad[] flattenModel(BakedModel model, BlockState state, RandomSource random, BlockPos position){
         List<BakedQuad> quads = new ArrayList<>();
         for(int j = 0; j < DIRECTIONS_WITH_NULL.length; j++){
+            random.setSeed(state.getSeed(position));
             quads.addAll(model.getQuads(state, DIRECTIONS_WITH_NULL[j], random));
         }
         return quads.toArray(new BakedQuad[0]);
     }
 
     public static float getShade(float nx, float ny, float nz, PoseStack.Pose pose){
-        if (!shouldShade) return 1f;
+        if (AnimationRenderer.context.isShadow()) return 1f;
         Matrix3fc m = pose.normal();
         float x = m.m00() * nx + m.m10() * ny + m.m20() * nz;
         float y = m.m01() * nx + m.m11() * ny + m.m21() * nz;
@@ -165,6 +172,36 @@ public class AnimationRenderer {
         if(bufferSource instanceof BufferSource bs){
             bs.endBatch();
         }
+    }
+
+    public static boolean shouldBeCulled(PoseStack.Pose pose, BakedQuad bakedQuad){
+        Matrix4f mat = pose.pose();
+        float t0x = mat.m30();
+        float t0y = mat.m31();
+        float t0z = mat.m32();
+
+        Vector3fc p0 = Backport.getPos(bakedQuad, 0);
+        Vector3fc p1 = Backport.getPos(bakedQuad, 1);
+        Vector3fc p2 = Backport.getPos(bakedQuad, 2);
+
+        float x0 = p0.x();
+        float y0 = p0.y();
+        float z0 = p0.z();
+
+        float e1x = p1.x() - x0, e1y = p1.y() - y0, e1z = p1.z() - z0;
+        float e2x = p2.x() - x0, e2y = p2.y() - y0, e2z = p2.z() - z0;
+
+        float dirX = e1y * e2z - e1z * e2y;
+        float dirY = e1z * e2x - e1x * e2z;
+        float dirZ = e1x * e2y - e1y * e2x;
+
+        float ux = mat.m00() * t0x + mat.m01() * t0y + mat.m02() * t0z;
+        float uy = mat.m10() * t0x + mat.m11() * t0y + mat.m12() * t0z;
+        float uz = mat.m20() * t0x + mat.m21() * t0y + mat.m22() * t0z;
+        float s2 = mat.m00() * mat.m00() + mat.m01() * mat.m01() + mat.m02() * mat.m02();
+
+        float d = s2 * (dirX * x0 + dirY * y0 + dirZ * z0) + (dirX * ux + dirY * uy + dirZ * uz);
+        return d > 0f;
     }
 
     public static BakedModel getInvisibleModel(BakedModel originalModel, BlockState state){

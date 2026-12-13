@@ -78,7 +78,7 @@ public class DoorAnimation extends Animation{
     @Override
     public void updateModel(){
         model = Minecraft.getInstance().getBlockRenderer().getBlockModel(defaultState);
-        random = RandomSource.create(defaultState.getSeed(position));
+        random = RandomSource.create();
     }
 
     @Override

@@ -139,7 +139,7 @@ public abstract class AbstractChainAnimation extends Animation {
     }
 
     public void animate(AnimationRenderingContext context) {
-        if(SwingDrivers.getSwing(position, defaultState, context.getNowTick(), swing)){
+        if(SwingDrivers.getSwing(position, defaultState, context.getNowTick(), swing, this)){
             this.tiltX = swing.tiltX;
             this.tiltZ = swing.tiltZ;
             this.spin = swing.spin;
@@ -155,6 +155,8 @@ public abstract class AbstractChainAnimation extends Animation {
             return;
         }
         if (needUpdate) update();
+
+        RandomSource random = RandomSource.create();
 
         updateCache(context.getFrameCount());
 
@@ -202,10 +204,9 @@ public abstract class AbstractChainAnimation extends Animation {
             int light = lightValues[index];
 
             if(updateModels || states[index] == null || states[index] != state){
-                RandomSource random = RandomSource.create();
                 random.setSeed(state.getSeed(mutable));
                 BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
-                quads[index] = AnimationRenderer.flattenModel(model, state, random);
+                quads[index] = AnimationRenderer.flattenModel(model, state, random, mutable);
                 states[index] = state;
             }
 
