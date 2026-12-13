@@ -74,8 +74,7 @@ public class RepeaterAnimation extends Animation{
 
         BlockStateModelPart part = parts.get(0);
 
-        renderFilteredQuads(poseStack, part.getQuads(null), false, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
             renderFilteredQuads(poseStack, part.getQuads(dir), false, light);
         }
 
@@ -84,8 +83,7 @@ public class RepeaterAnimation extends Animation{
         if (facing.getAxis() == Axis.X) poseStack.translate(dx,0,0);
         else poseStack.translate(0,0,dx);
 
-        renderFilteredQuads(poseStack, part.getQuads(null), true, light);
-        for(Direction dir : Direction.values()){
+        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
             renderFilteredQuads(poseStack, part.getQuads(dir), true, light);
         }
     }

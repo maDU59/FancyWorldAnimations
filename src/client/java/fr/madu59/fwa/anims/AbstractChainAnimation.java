@@ -158,6 +158,8 @@ public abstract class AbstractChainAnimation extends Animation {
         }
         if (needUpdate) update();
 
+        RandomSource random = RandomSource.create();
+
         updateCache(context.getFrameCount());
 
         if(updatePoses){
@@ -204,7 +206,6 @@ public abstract class AbstractChainAnimation extends Animation {
             int light = lightValues[index];
 
             if(updateModels || states[index] == null || states[index] != state){
-                RandomSource random = RandomSource.create();
                 parts.clear();
                 random.setSeed(state.getSeed(mutable));
                 Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state).collectParts(random, parts);

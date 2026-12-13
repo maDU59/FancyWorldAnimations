@@ -1,2 +1,3 @@
 # What's new:
-- Improved swinging animations API for wind simulation mods
+- Minor changes
+- Fixed model variants not being rendered correctly on 1.21.4 and older versions
