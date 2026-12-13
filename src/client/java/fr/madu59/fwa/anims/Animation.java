@@ -2,6 +2,8 @@ package fr.madu59.fwa.anims;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import fr.madu59.fwa.api.animations.SwingDriver;
+import fr.madu59.fwa.api.animations.SwingDrivers;
 import fr.madu59.fwa.rendering.AnimationBlockData;
 import fr.madu59.fwa.rendering.AnimationRenderingContext;
 import fr.madu59.fwa.utils.Curves;
@@ -15,6 +17,7 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import org.jspecify.annotations.Nullable;
 
 public class Animation {
 
@@ -32,6 +35,7 @@ public class Animation {
     protected boolean removalApproved = false;
     protected AABB boundingBox;
     protected int cachedLight = -1;
+    private SwingDriver swingDriver = null;
 
     protected boolean isOcclusionCulled = false;
     protected AnimationBlockData defaultAnimationBlockData;
@@ -169,7 +173,7 @@ public class Animation {
     protected VertexConsumer getBuffer(AnimationRenderingContext context, RenderType renderType){
         return context.getBufferSource().getBuffer(renderType);
     }
-    
+
     public int getLight(){
         if(cachedLight == -1) cachedLight = getLight(position, newState);
         return cachedLight;
@@ -213,5 +217,10 @@ public class Animation {
 
     public void clearModelCache() {
         updateModel();
+    }
+
+    public SwingDriver getSwingDriver() {
+        if(this.swingDriver == null) this.swingDriver = SwingDrivers.getDriver();
+        return this.swingDriver;
     }
 }

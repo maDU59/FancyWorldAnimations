@@ -76,8 +76,7 @@ public class DripleafAnimation extends Animation{
         int light = getLight();
         
         for(BlockModelPart part: parts){
-            renderFilteredQuads(poseStack, part.getQuads(null), false, light);
-            for(Direction dir : Direction.values()){
+            for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
                 renderFilteredQuads(poseStack, part.getQuads(dir), false, light);
             }
 
@@ -97,8 +96,7 @@ public class DripleafAnimation extends Animation{
             poseStack.mulPose(Axis.YP.rotationDegrees(-yRot));
             poseStack.translate(-0.5, -0.5, -0.5);
 
-            renderFilteredQuads(poseStack, part.getQuads(null), true, light);
-            for(Direction dir : Direction.values()){
+            for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
                 renderFilteredQuads(poseStack, part.getQuads(dir), true, light);
             }
         }
