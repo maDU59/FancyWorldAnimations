@@ -1,20 +1,9 @@
 package fr.madu59.fwa.anims;
 
 import fr.madu59.fwa.config.SettingsManager;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.BellModel;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.entity.BellBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BellAttachType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -44,8 +33,8 @@ public class BellAnimation extends Animation{
     }
 
     @Override
-    public boolean hideOriginalBlock() {
-        return false;
+    protected BlockStateModel createStaticModel(BlockStateModel originalModel) {
+        return originalModel;
     }
 
     @Override
