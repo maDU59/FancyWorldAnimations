@@ -35,6 +35,14 @@ public class ComposterAnimation extends Animation{
     }
 
     @Override
+    protected BakedModel createStaticModel(BakedModel originalModel) {
+        if (newState.getValue(BlockStateProperties.LEVEL_COMPOSTER) < oldState.getValue(BlockStateProperties.LEVEL_COMPOSTER)){
+            return Minecraft.getInstance().getBlockRenderer().getBlockModel(newState);
+        }
+        return Minecraft.getInstance().getBlockRenderer().getBlockModel(oldState);
+    }
+
+    @Override
     public double getAnimDuration() {
         return 10 / SettingsManager.COMPOSTER_SPEED.getValue();
     }
@@ -63,11 +71,6 @@ public class ComposterAnimation extends Animation{
         PoseStack poseStack = context.getPoseStack();
 
         int light = getLight();
-
-        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
-            random.setSeed(newState.getSeed(position));
-            renderFilteredQuads(poseStack, model.getQuads(newState, dir, random), false, light);
-        }
 
         float dy = getPosition(context.getNowTick(), getHeight(newState), getHeight(oldState));
         poseStack.translate(0,dy,0);
