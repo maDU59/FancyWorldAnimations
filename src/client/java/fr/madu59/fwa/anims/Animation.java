@@ -3,16 +3,17 @@ package fr.madu59.fwa.anims;
 import fr.madu59.fwa.api.animations.SwingDriver;
 import fr.madu59.fwa.api.animations.SwingDrivers;
 import fr.madu59.fwa.rendering.AnimationBlockData;
+import fr.madu59.fwa.rendering.AnimationRenderer;
 import fr.madu59.fwa.rendering.AnimationRenderingContext;
 import fr.madu59.fwa.utils.Curves;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import org.jspecify.annotations.Nullable;
 
 public class Animation {
 
@@ -30,6 +31,8 @@ public class Animation {
     protected AABB boundingBox;
     protected int cachedLight = -1;
     private SwingDriver swingDriver = null;
+    private BlockStateModel staticModel = null;
+    private boolean editedStaticModel = false;
 
     protected boolean isOcclusionCulled = false;
     protected AnimationBlockData defaultAnimationBlockData;
@@ -85,8 +88,20 @@ public class Animation {
         return false;
     }
 
-    public boolean hideOriginalBlock() {
-        return true;
+    public BlockStateModel getStaticModel(BlockStateModel originalModel) {
+        if(staticModel == null) {
+            staticModel = createStaticModel(originalModel);
+            if(staticModel != originalModel) editedStaticModel = true;
+        }
+        return staticModel;
+    }
+
+    protected BlockStateModel createStaticModel(BlockStateModel originalModel) {
+        return AnimationRenderer.getInvisibleModel(originalModel, newState);
+    }
+
+    public boolean isEditedStaticModel() {
+        return editedStaticModel;
     }
 
     public boolean hideOriginalBlockEntity() {
