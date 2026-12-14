@@ -12,6 +12,7 @@ import fr.madu59.fwa.utils.Curves;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.object.book.BookModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -59,8 +60,8 @@ public class LecternAnimation extends Animation {
     }
 
     @Override
-    public boolean hideOriginalBlock() {
-        return false;
+    protected BlockStateModel createStaticModel(BlockStateModel originalModel) {
+        return originalModel;
     }
 
     @Override

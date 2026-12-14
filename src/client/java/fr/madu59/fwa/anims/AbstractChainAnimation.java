@@ -121,7 +121,10 @@ public abstract class AbstractChainAnimation extends Animation {
         long random = frameCount + positionHash;
 
         double distance = distanceToPlayer();
-        if(distance > 128 * 128){
+        if(distance > 4096 * 4096){
+            updateLights = true;
+        }
+        else if(distance > 128 * 128){
             if(random % 8 == 0) updateLights = true;
         }
         else if(distance > 64 * 64){
@@ -131,8 +134,11 @@ public abstract class AbstractChainAnimation extends Animation {
             if(random % 2 == 0) updateLights = true;
         }
         else updateLights = true;
-        
-        if(distance > 64 * 64){
+
+        if(distance > 4096 * 4096){
+            updatePoses = true;
+        }
+        else if(distance > 64 * 64){
             if(random % 4 == 0) updatePoses = true;
         }
         else if(distance > 32 * 32){
