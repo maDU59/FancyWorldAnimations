@@ -21,4 +21,25 @@ public class Backport {
     public static <T extends Comparable<T>> T getValueOrElse(BlockState state, Property<T> property, T defaultValue) {
         return state.hasProperty(property) ? state.getValue(property) : defaultValue;
     }
+
+    public static float getPosX(BakedQuad quad, int vertexIndex) {
+        int[] vertexData = quad.getVertices();
+        int offset = vertexIndex * 8;
+
+        return Float.intBitsToFloat(vertexData[offset]);
+    }
+
+    public static float getPosY(BakedQuad quad, int vertexIndex) {
+        int[] vertexData = quad.getVertices();
+        int offset = vertexIndex * 8;
+
+        return Float.intBitsToFloat(vertexData[offset + 1]);
+    }
+
+    public static float getPosZ(BakedQuad quad, int vertexIndex) {
+        int[] vertexData = quad.getVertices();
+        int offset = vertexIndex * 8;
+
+        return Float.intBitsToFloat(vertexData[offset + 2]);
+    }
 }

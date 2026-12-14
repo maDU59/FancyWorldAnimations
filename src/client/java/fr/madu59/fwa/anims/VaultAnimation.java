@@ -83,8 +83,8 @@ public class VaultAnimation extends Animation{
     }
 
     @Override
-    public boolean hideOriginalBlock() {
-        return false;
+    protected BakedModel createStaticModel(BakedModel originalModel) {
+        return originalModel;
     }
 
     @Override
