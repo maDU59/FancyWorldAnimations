@@ -23,8 +23,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class EndPortalFrameAnimation extends Animation{
 
-    private RandomSource random;
-    private BakedModel model;
     private RandomSource eyeRandom;
     private BakedModel eyeModel;
     private BlockState eyeState;
@@ -35,8 +33,6 @@ public class EndPortalFrameAnimation extends Animation{
 
     @Override
     public void updateModel(){
-        random = RandomSource.create(defaultState.getSeed(position));
-        model = Minecraft.getInstance().getBlockRenderer().getBlockModel(defaultState);
         eyeState = defaultState.setValue(BlockStateProperties.EYE, true);
         eyeRandom = RandomSource.create(eyeState.getSeed(position));
         eyeModel = Minecraft.getInstance().getBlockRenderer().getBlockModel(eyeState);
@@ -59,8 +55,9 @@ public class EndPortalFrameAnimation extends Animation{
     }
 
     @Override
-    public boolean hideOriginalBlock(){
-        return newIsOpen;
+    protected BakedModel createStaticModel(BakedModel originalModel) {
+        if(newIsOpen) return Minecraft.getInstance().getBlockRenderer().getBlockModel(oldState);
+        return originalModel;
     }
 
     @Override
@@ -83,8 +80,6 @@ public class EndPortalFrameAnimation extends Animation{
         int light = getLight();
 
         if(newIsOpen){
-
-            AnimationRenderer.renderModel(poseStack.last().copy(), model, 1f, 1f, 1f, 1f, light, getAnimationBlockData(), random, defaultState);
             poseStack.translate(0f,2f/8f - (float)Curves.ease(getProgress(context.getNowTick()), getCurve())/4f,0f);
 
             if(ModCompat.isEndRemasteredLoaded() && EndRemasteredCompat.isEndRemasteredPortal(defaultState)){

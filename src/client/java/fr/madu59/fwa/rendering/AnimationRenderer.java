@@ -157,16 +157,12 @@ public class AnimationRenderer {
         float t0y = mat.m31();
         float t0z = mat.m32();
 
-        Vector3fc p0 = Backport.getPos(bakedQuad, 0);
-        Vector3fc p1 = Backport.getPos(bakedQuad, 1);
-        Vector3fc p2 = Backport.getPos(bakedQuad, 2);
+        float x0 = Backport.getPosX(bakedQuad, 0);
+        float y0 = Backport.getPosY(bakedQuad, 0);
+        float z0 = Backport.getPosZ(bakedQuad, 0);
 
-        float x0 = p0.x();
-        float y0 = p0.y();
-        float z0 = p0.z();
-
-        float e1x = p1.x() - x0, e1y = p1.y() - y0, e1z = p1.z() - z0;
-        float e2x = p2.x() - x0, e2y = p2.y() - y0, e2z = p2.z() - z0;
+        float e1x = Backport.getPosX(bakedQuad, 1) - x0, e1y = Backport.getPosY(bakedQuad, 1) - y0, e1z = Backport.getPosZ(bakedQuad, 1) - z0;
+        float e2x = Backport.getPosX(bakedQuad, 2) - x0, e2y = Backport.getPosY(bakedQuad, 2) - y0, e2z = Backport.getPosZ(bakedQuad, 2) - z0;
 
         float dirX = e1y * e2z - e1z * e2y;
         float dirY = e1z * e2x - e1x * e2z;
