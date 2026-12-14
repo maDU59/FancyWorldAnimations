@@ -24,8 +24,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class EndPortalFrameAnimation extends Animation{
 
-    private List<BlockStateModelPart> parts;
-    private BlockStateModel model;
     private List<BlockStateModelPart> eyeParts;
     private BlockStateModel eyeModel;
     
@@ -35,12 +33,6 @@ public class EndPortalFrameAnimation extends Animation{
 
     @Override
     public void updateModel(){
-        List<BlockStateModelPart> newParts = new ArrayList<>();
-        RandomSource random = RandomSource.create(defaultState.getSeed(position));
-        model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(defaultState);
-        model.collectParts(random, newParts);
-        parts = newParts;
-
         List<BlockStateModelPart> newEyeParts = new ArrayList<>();
         BlockState eyeState = defaultState.setValue(BlockStateProperties.EYE, true);
         RandomSource eyeRandom = RandomSource.create(eyeState.getSeed(position));
@@ -66,8 +58,9 @@ public class EndPortalFrameAnimation extends Animation{
     }
 
     @Override
-    public boolean hideOriginalBlock(){
-        return newIsOpen;
+    protected BlockStateModel createStaticModel(BlockStateModel originalModel) {
+        if(newIsOpen) return Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(oldState);
+        return originalModel;
     }
 
     @Override
@@ -91,15 +84,12 @@ public class EndPortalFrameAnimation extends Animation{
         BlockStateModelPart part = eyeParts.get(0);
 
         if(newIsOpen){
-
-            AnimationRenderer.renderModel(poseStack.last().copy(), parts, 1f, 1f, 1f, 1f, light, getAnimationBlockData());
             poseStack.translate(0f,2f/8f - (float)Curves.ease(getProgress(context.getNowTick()), getCurve())/4f,0f);
 
             if(ModCompat.isEndRemasteredLoaded() && EndRemasteredCompat.isEndRemasteredPortal(defaultState)){
                 if(EndRemasteredCompat.renderEndPortalFrameAnimation(context, poseStack, position, light)) return;
             }
-            renderFilteredQuads(poseStack, part.getQuads(null), true, light, 1f, 1f, 1f, 1f);
-            for(Direction dir : Direction.values()){
+            for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
                 renderFilteredQuads(poseStack, part.getQuads(dir), true, light, 1f, 1f, 1f, 1f);
             }
 
@@ -108,8 +98,7 @@ public class EndPortalFrameAnimation extends Animation{
             float time = (float)(context.getNowTick() - this.startTick);
             float alpha = 0.1f + Math.abs((float)Math.sin(time * 0.07)) * 0.3f;
 
-            renderFilteredQuads(poseStack, part.getQuads(null), true, light, 0f, 1f, 0f, alpha);
-            for(Direction dir : Direction.values()){
+            for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
                 renderFilteredQuads(poseStack, part.getQuads(dir), true, light, 0f, 1f, 0f, alpha);
             }
 
