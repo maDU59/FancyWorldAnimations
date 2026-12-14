@@ -5,3 +5,6 @@
 - Improved compatibility with modded blocks on Neoforge
 - Blocks from Snow! Real Magic! are no longer animated due to visual issues
 - Added Russian translation (@AShu0x7)
+
+# Patch 1:
+- Fixes a crash
