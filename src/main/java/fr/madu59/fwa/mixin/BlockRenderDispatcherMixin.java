@@ -16,7 +16,7 @@ import fr.madu59.fwa.FancyWorldAnimationsClient;
 public abstract class BlockRenderDispatcherMixin {
 
     @WrapOperation(method = "renderBatched(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/BlockAndTintGetter;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZLnet/minecraft/util/RandomSource;Lnet/minecraftforge/client/model/data/ModelData;Lnet/minecraft/client/renderer/RenderType;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockRenderDispatcher;getBlockModel(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/resources/model/BakedModel;"))
-    private BakedModel fwa$hideAnimatedBlocks(BlockRenderDispatcher instance, BlockState state, Operation<BakedModel> original, @Local(ordinal = 2) BlockPos pos) {
+    private BakedModel fwa$hideAnimatedBlocks(BlockRenderDispatcher instance, BlockState state, Operation<BakedModel> original, @Local(argsOnly = true) BlockPos pos) {
         return FancyWorldAnimationsClient.getStaticModel(original.call(instance, state), pos);
     }
 }
