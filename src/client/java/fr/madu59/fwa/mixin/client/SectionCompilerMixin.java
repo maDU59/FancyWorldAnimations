@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import fr.madu59.fwa.FancyWorldAnimationsClient;
 
 @Mixin(SectionCompiler.class)
-public abstract class RenderSectionRegionMixin {
+public abstract class SectionCompilerMixin {
 
     @WrapOperation(method = "compile", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockStateModelSet;get(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;"))
     private BlockStateModel fwa$hideAnimatedBlocks(BlockStateModelSet instance, BlockState state, Operation<BlockStateModel> original, @Local(ordinal = 2) BlockPos pos) {
