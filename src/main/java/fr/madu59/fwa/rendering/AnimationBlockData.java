@@ -1,9 +1,10 @@
 package fr.madu59.fwa.rendering;
 
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.ChunkRenderTypeSet;
+import net.minecraftforge.client.model.data.ModelData;
 
 public class AnimationBlockData {
     private final BlockState state;
@@ -14,6 +15,7 @@ public class AnimationBlockData {
     private final int light;
     private final boolean shaded;
     private ChunkRenderTypeSet renderTypes = null;
+    private final ModelData modelData;
 
     public AnimationBlockData(BlockState state, BlockPos pos, int light){
         this(state, pos, light, true);
@@ -27,6 +29,7 @@ public class AnimationBlockData {
         this.z = pos.getZ();
         this.light = light;
         this.shaded = shaded;
+        this.modelData = Minecraft.getInstance().level.getModelDataManager().getAt(pos);
     }
 
     public boolean isShaded(){
@@ -63,6 +66,10 @@ public class AnimationBlockData {
 
     public ChunkRenderTypeSet getRenderTypes(){
         return renderTypes;
+    }
+
+    public ModelData getModelData(){
+        return modelData;
     }
 
     public int getLightEmission(){
