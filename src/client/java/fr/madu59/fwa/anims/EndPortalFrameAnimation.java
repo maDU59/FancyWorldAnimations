@@ -24,8 +24,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class EndPortalFrameAnimation extends Animation{
 
-    private List<BlockStateModelPart> parts;
-    private BlockStateModel model;
     private List<BlockStateModelPart> eyeParts;
     private BlockStateModel eyeModel;
     
@@ -35,12 +33,6 @@ public class EndPortalFrameAnimation extends Animation{
 
     @Override
     public void updateModel(){
-        List<BlockStateModelPart> newParts = new ArrayList<>();
-        RandomSource random = RandomSource.create(defaultState.getSeed(position));
-        model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(defaultState);
-        model.collectParts(random, newParts);
-        parts = newParts;
-
         List<BlockStateModelPart> newEyeParts = new ArrayList<>();
         BlockState eyeState = defaultState.setValue(BlockStateProperties.EYE, true);
         RandomSource eyeRandom = RandomSource.create(eyeState.getSeed(position));
