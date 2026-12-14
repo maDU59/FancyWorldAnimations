@@ -210,6 +210,7 @@ public class LeverAnimation extends Animation{
 
             Vector3f middlePoint = null;
             Vector3f handleVector = null;
+            float length = -1;
 
             for (BakedQuad quad : handle) {
                 Vector3f edge1 = new Vector3f();
@@ -219,11 +220,33 @@ public class LeverAnimation extends Animation{
                 quad.position2().sub(quad.position1(), edge2);
 
                 if(Math.abs(edge1.lengthSquared() - edge2.lengthSquared()) < 0.001f){
-                    middlePoint = ModelSplitHelper.middlePoint(quad);
+
                 }
                 else if(Math.abs(edge1.lengthSquared() - edge2.lengthSquared()) > 0.001f){
-                    if (edge1.lengthSquared() > edge2.lengthSquared()) handleVector = edge1;
-                    else handleVector = edge2;
+                    if(edge1.lengthSquared() > length){
+                        length = edge1.lengthSquared();
+                        handleVector = edge1;
+                    }
+                    if(edge2.lengthSquared() > length){
+                        length = edge2.lengthSquared();
+                        handleVector = edge2;
+                    }
+                }
+            }
+
+            if (handleVector != null) {
+                Vector3f axis = new Vector3f(handleVector).normalize();
+
+                for (BakedQuad quad : handle) {
+                    Vector3f edge1 = quad.position1().sub(quad.position0(), new Vector3f());
+                    Vector3f edge2 = quad.position2().sub(quad.position1(), new Vector3f());
+                    Vector3f normal = edge1.cross(edge2, new Vector3f());
+                    float area = normal.length();
+                    if (area < 1e-6f) continue;
+
+                    if (Math.abs(normal.dot(axis)) / area > 0.1f && Math.abs(edge1.lengthSquared() - edge2.lengthSquared()) < 0.001f) {
+                        middlePoint = ModelSplitHelper.middlePoint(quad);
+                    }
                 }
             }
 
