@@ -17,6 +17,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -67,8 +68,8 @@ public class ChiseledBookShelfAnimation extends Animation{
     }
 
     @Override
-    public boolean hideOriginalBlock() {
-        return false;
+    protected BakedModel createStaticModel(BakedModel originalModel) {
+        return originalModel;
     }
 
     private float getDistance(double nowTick) {

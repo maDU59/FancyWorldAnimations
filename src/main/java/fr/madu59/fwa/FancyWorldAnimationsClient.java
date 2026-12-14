@@ -40,6 +40,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -245,7 +246,7 @@ public class FancyWorldAnimationsClient{
 
 				if(!context.isShadow()) {
 					if (animation.isForRemoval()) {
-						if (!(animation.hideOriginalBlock() || animation.hideOriginalBlockEntity()) || animation.isApprovedForRemoval(nowTick)) {
+						if (!(animation.isEditedStaticModel()) || animation.isApprovedForRemoval(nowTick)) {
 							toRemove.add(animationPos);
 						}
 					} else if (animation.isFinished(nowTick)) {
@@ -410,16 +411,16 @@ public class FancyWorldAnimationsClient{
 		}
 	}
 
-	public static boolean shouldCancelBlockRendering(BlockPos pos)
+	public static BakedModel getStaticModel(BakedModel original, BlockPos pos)
 	{
 		Animation animation = animations.getAt(pos);
 		if (animation != null) {
 			if(animation.isForRemoval()) animation.approveRemoval(getPartialTick());
-			return animation.hideOriginalBlock()  && !animation.isForRemoval()  && SettingsManager.MOD_TOGGLE.getValue();
+			if(!animation.isForRemoval()  && SettingsManager.MOD_TOGGLE.getValue()) {
+				return animation.getStaticModel(original);
+			}
 		}
-		else{
-			return false;
-		}
+		return original;
 	}
 
 	public static void removeAnimationAt(BlockPos position){

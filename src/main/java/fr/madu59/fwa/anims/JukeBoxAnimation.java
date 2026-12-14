@@ -85,8 +85,8 @@ public class JukeBoxAnimation extends Animation{
     }
 
     @Override
-    public boolean hideOriginalBlock() {
-        return false;
+    protected BakedModel createStaticModel(BakedModel originalModel) {
+        return originalModel;
     }
 
     private float getDeltaY(double nowTick){

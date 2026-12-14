@@ -5,12 +5,14 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.madu59.fwa.api.animations.SwingDriver;
 import fr.madu59.fwa.api.animations.SwingDrivers;
 import fr.madu59.fwa.rendering.AnimationBlockData;
+import fr.madu59.fwa.rendering.AnimationRenderer;
 import fr.madu59.fwa.rendering.AnimationRenderingContext;
 import fr.madu59.fwa.utils.Curves;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -34,6 +36,8 @@ public class Animation {
     protected AABB boundingBox;
     protected int cachedLight = -1;
     private SwingDriver swingDriver = null;
+    private BakedModel staticModel = null;
+    private boolean editedStaticModel = false;
 
     protected boolean isOcclusionCulled = false;
     protected AnimationBlockData defaultAnimationBlockData;
@@ -95,8 +99,20 @@ public class Animation {
         return false;
     }
 
-    public boolean hideOriginalBlock() {
-        return true;
+    public BakedModel getStaticModel(BakedModel originalModel) {
+        if(staticModel == null) {
+            staticModel = createStaticModel(originalModel);
+            if(staticModel != originalModel) editedStaticModel = true;
+        }
+        return staticModel;
+    }
+
+    protected BakedModel createStaticModel(BakedModel originalModel) {
+        return AnimationRenderer.getInvisibleModel(originalModel, newState);
+    }
+
+    public boolean isEditedStaticModel() {
+        return editedStaticModel;
     }
 
     public boolean hideOriginalBlockEntity() {
