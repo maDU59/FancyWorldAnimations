@@ -14,6 +14,7 @@ import fr.madu59.fwa.FancyWorldAnimationsClient;
 import net.minecraft.core.BlockPos;
 import net.vulkanmod.render.chunk.build.renderer.BlockRenderer;
 
+@Pseudo
 @Mixin(BlockRenderer.class)
 public class BlockRendererMixin {
     @WrapOperation(method = "renderBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockStateModelSet;get(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;"))
