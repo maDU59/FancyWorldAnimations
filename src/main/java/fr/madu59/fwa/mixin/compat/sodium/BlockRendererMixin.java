@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import fr.madu59.fwa.FancyWorldAnimationsClient;
-import fr.madu59.fwa.rendering.AnimationRenderer;
 
 @Pseudo
 @Mixin(
@@ -26,7 +25,7 @@ public class BlockRendererMixin {
             ordinal = 0
     )
     private BakedModel fwa$render(BakedModel originalModel, BakedModel model, BlockState state, BlockPos pos, BlockPos origin) {
-        return FancyWorldAnimationsClient.shouldCancelBlockRendering(pos) ? AnimationRenderer.getInvisibleModel(originalModel, state) : originalModel;
+        return FancyWorldAnimationsClient.getStaticModel(originalModel, pos);
     }
 
 }

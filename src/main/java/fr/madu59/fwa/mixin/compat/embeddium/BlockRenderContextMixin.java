@@ -29,9 +29,7 @@ public class BlockRenderContextMixin {
             at = {@At("TAIL")}
     )
     private void fwa$update(CallbackInfo ci, @Local(argsOnly = true, ordinal = 0) BlockPos pos, @Local(argsOnly = true) BakedModel model, @Local(argsOnly = true) BlockState state) {
-        if (FancyWorldAnimationsClient.shouldCancelBlockRendering(pos)) {
-            this.model = AnimationRenderer.getInvisibleModel(model, state);
-        }
+        this.model = FancyWorldAnimationsClient.getStaticModel(model, pos);
     }
 
 }

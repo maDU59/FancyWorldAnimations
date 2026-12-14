@@ -17,6 +17,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CauldronBlock;
 import net.minecraft.world.level.block.LavaCauldronBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
@@ -67,6 +68,11 @@ public class LayeredCauldronAnimation extends Animation{
         return SettingsManager.CAULDRON_STATE.getValue() && !ModCompat.isAmendmentsLoaded();
     }
 
+    @Override
+    protected BakedModel createStaticModel(BakedModel originalModel) {
+        return Minecraft.getInstance().getBlockRenderer().getBlockModel(Blocks.CAULDRON.defaultBlockState());
+    }
+
     private float getPosition(double nowTick, double newPos, double oldPos){
         if (isInverted) return (float)((oldPos-newPos) * Curves.ease(getProgress(nowTick), getCurve()));
         else return (float)((oldPos-newPos)-(oldPos-newPos) * Curves.ease(getProgress(nowTick), getCurve()));
@@ -84,11 +90,6 @@ public class LayeredCauldronAnimation extends Animation{
         PoseStack poseStack = context.getPoseStack();
 
         int light = getLight();
-
-        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
-            random.setSeed(newState.getSeed(position));
-            renderFilteredQuads(poseStack, model.getQuads(newState, dir, random), false, light);
-        }
 
         float dy = getPosition(context.getNowTick(), getHeight(newBlockState), getHeight(oldBlockState));
         poseStack.translate(0,dy,0);

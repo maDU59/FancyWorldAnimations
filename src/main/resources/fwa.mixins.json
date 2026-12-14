@@ -10,7 +10,7 @@
 		"GetContentHeightInvoker",
 		"LevelChunkMixin",
 		"BlockStateBaseMixin",
-		"RenderChunkRegionMixin",
+		"BlockRenderDispatcherMixin",
 		"blockentity.ChestLidControllerMixin",
 		"blockentity.ShulkerBoxModelMixin",
 		"blockentity.renderer.bell.BellRendererMixin",

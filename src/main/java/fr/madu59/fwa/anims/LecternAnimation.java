@@ -15,6 +15,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.BookModel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -61,8 +62,8 @@ public class LecternAnimation extends Animation {
     }
 
     @Override
-    public boolean hideOriginalBlock() {
-        return false;
+    protected BakedModel createStaticModel(BakedModel originalModel) {
+        return originalModel;
     }
 
     @Override
@@ -112,7 +113,6 @@ public class LecternAnimation extends Animation {
         Direction facing = defaultState.getValue(BlockStateProperties.HORIZONTAL_FACING);
 
         VertexConsumer buffer = getBuffer(context, RenderType.entityCutout(textureId));
-        
         int light = getLight();
 
         animate(bookModel, nowTick);
