@@ -1,12 +1,11 @@
 {
     "mods":[
-        "framedblocks",
         "copycats",
         "create_connected",
         "potioncauldron",
-        "domum_ornamentum",
         "malisisdoorsreborn",
-        "outpostzero"
+        "outpostzero",
+        "snowrealmagic"
     ],
     "blocks":[
         "create:train_door",
