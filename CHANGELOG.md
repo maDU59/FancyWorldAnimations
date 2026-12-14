@@ -1,7 +1,2 @@
 # What's new:
-- Improved visuals for the cauldron, composter and end portal frame animations
-- Improved the lever animation when using resource packs that modify the lever model
-- Fixed invisible block faces due to block face culling when animating some modded doors and trapdoors
-- Improved compatibility with modded blocks on Neoforge
-- Blocks from Snow! Real Magic! are no longer animated due to visual issues
-- Added Russian translation (@AShu0x7)
+- Disabled CPU back face culling in the shadow pass to fix visual issues

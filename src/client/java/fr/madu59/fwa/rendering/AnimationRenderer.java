@@ -87,7 +87,7 @@ public class AnimationRenderer {
             return;
         }
 
-        if(shouldBeCulled(pose, bakedQuad)) return;
+        if(!context.isShadow() && shouldBeCulled(pose, bakedQuad)) return;
 
         Vector3fc dir = bakedQuad.direction().getUnitVec3f();
         float shade = blockData.isShaded()? getShade(dir.x(), dir.y(), dir.z(), pose) : 1.0f;
