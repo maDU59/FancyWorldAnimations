@@ -48,7 +48,7 @@ public class RedstoneWireAnimation extends Animation{
         List<BlockStateModelPart> newParts = new ArrayList<>();
         RandomSource random = RandomSource.create(defaultState.getSeed(position));
         model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(defaultState);
-        model.collectParts(random, newParts);
+        model.collectParts(Minecraft.getInstance().level, position, defaultState, random, newParts);
         parts = newParts;
     }
 

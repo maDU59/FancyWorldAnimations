@@ -35,7 +35,7 @@ public class ComposterAnimation extends Animation{
         List<BlockStateModelPart> newParts = new ArrayList<>();
         RandomSource random = RandomSource.create(newState.getSeed(position));
         model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(newState);
-        model.collectParts(random, newParts);
+        model.collectParts(Minecraft.getInstance().level, position, newState, random, newParts);
         parts = newParts;
     }
 

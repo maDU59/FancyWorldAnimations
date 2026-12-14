@@ -208,7 +208,7 @@ public abstract class AbstractChainAnimation extends Animation {
                 RandomSource random = RandomSource.create();
                 parts.clear();
                 random.setSeed(state.getSeed(mutable));
-                Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state).collectParts(random, parts);
+                Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state).collectParts(Minecraft.getInstance().level, mutable, state, random, parts);
                 quads[index] = AnimationRenderer.flattenModel(parts);
                 states[index] = state;
             }

@@ -38,7 +38,7 @@ public class CampfireAnimation extends Animation{
         List<BlockStateModelPart> newParts = new ArrayList<>();
         RandomSource random = RandomSource.create(state.getSeed(position));
         model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
-        model.collectParts(random, newParts);
+        model.collectParts(Minecraft.getInstance().level, position, state, random, newParts);
         parts = newParts;
     }
 

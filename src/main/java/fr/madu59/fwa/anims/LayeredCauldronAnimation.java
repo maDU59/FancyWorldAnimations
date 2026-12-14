@@ -53,7 +53,7 @@ public class LayeredCauldronAnimation extends Animation{
         List<BlockStateModelPart> newParts = new ArrayList<>();
         RandomSource random = RandomSource.create(newBlockState.getSeed(position));
         model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(newBlockState);
-        model.collectParts(random, newParts);
+        model.collectParts(Minecraft.getInstance().level, position, newBlockState, random, newParts);
         parts = newParts;
     }
 

@@ -38,14 +38,14 @@ public class EndPortalFrameAnimation extends Animation{
         List<BlockStateModelPart> newParts = new ArrayList<>();
         RandomSource random = RandomSource.create(defaultState.getSeed(position));
         model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(defaultState);
-        model.collectParts(random, newParts);
+        model.collectParts(Minecraft.getInstance().level, position, defaultState, random, newParts);
         parts = newParts;
 
         List<BlockStateModelPart> newEyeParts = new ArrayList<>();
         BlockState eyeState = defaultState.setValue(BlockStateProperties.EYE, true);
         RandomSource eyeRandom = RandomSource.create(eyeState.getSeed(position));
         eyeModel = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(eyeState);
-        eyeModel.collectParts(eyeRandom, newEyeParts);
+        eyeModel.collectParts(Minecraft.getInstance().level, position, eyeState, eyeRandom, newEyeParts);
         eyeParts = newEyeParts;
     }
 
