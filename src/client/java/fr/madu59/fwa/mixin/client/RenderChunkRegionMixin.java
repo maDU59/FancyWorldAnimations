@@ -1,25 +1,23 @@
 package fr.madu59.fwa.mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.block.model.BlockStateModel;
+import net.minecraft.client.renderer.chunk.SectionCompiler;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import fr.madu59.fwa.FancyWorldAnimationsClient;
-import net.minecraft.client.renderer.chunk.RenderChunkRegion;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 
-@Mixin(RenderChunkRegion.class)
+@Mixin(SectionCompiler.class)
 public abstract class RenderChunkRegionMixin {
 
-    @Inject(method = "getBlockState", at = @At("HEAD"), cancellable = true)
-    private void fwa$hideAnimatedBlocks(BlockPos pos, CallbackInfoReturnable<BlockState> cir) {
-        if (FancyWorldAnimationsClient.shouldCancelBlockRendering(pos)) {
-            cir.setReturnValue(Blocks.AIR.defaultBlockState());
-        }
+    @WrapOperation(method = "compile", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockRenderDispatcher;getBlockModel(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/block/model/BlockStateModel;"))
+    private BlockStateModel fwa$hideAnimatedBlocks(BlockRenderDispatcher instance, BlockState state, Operation<net.minecraft.client.renderer.block.model.BlockStateModel> original, @Local(ordinal = 2) BlockPos pos) {
+        return FancyWorldAnimationsClient.getStaticModel(original.call(instance, state), pos);
     }
 }
-
-// Does the same as ModelBlockRendererMixin
