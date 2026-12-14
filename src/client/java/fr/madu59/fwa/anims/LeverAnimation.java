@@ -244,7 +244,7 @@ public class LeverAnimation extends Animation{
                     float area = normal.length();
                     if (area < 1e-6f) continue;
 
-                    if (Math.abs(normal.dot(axis)) / area > 0.1f && Math.abs(edge1.lengthSquared() - edge2.lengthSquared()) < 0.001f) {
+                    if (Math.abs(normal.dot(axis)) / area > 0.9f && Math.abs(edge1.lengthSquared() - edge2.lengthSquared()) < 0.001f) {
                         middlePoint = ModelSplitHelper.middlePoint(quad);
                     }
                 }
