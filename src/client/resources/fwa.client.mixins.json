@@ -9,7 +9,7 @@
 		"SetSectionDirtyInvoker",
 		"GetContentHeightInvoker",
 		"LevelChunkMixin",
-		"RenderSectionRegionMixin",
+		"SectionCompilerMixin",
 		"BlockStateBaseMixin",
 		"blockentity.ChestLidControllerMixin",
 		"blockentity.ShulkerBoxModelMixin",
