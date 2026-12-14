@@ -10,6 +10,7 @@
     "LevelChunkMixin",
     "RenderSectionRegionMixin",
     "SetSectionDirtyInvoker",
+    "BlockStateBaseMixin",
     "blockentity.ChestLidControllerMixin",
     "blockentity.ShulkerBoxModelMixin",
     "blockentity.renderer.bell.ext.BellRenderStateMixin",
