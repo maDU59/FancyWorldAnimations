@@ -8,3 +8,6 @@
 
 # Patch 1:
 - Fixes a crash
+- 
+# Patch 2:
+- Fixes another crash

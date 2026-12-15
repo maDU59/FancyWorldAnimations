@@ -29,7 +29,12 @@ public class AnimationBlockData {
         this.z = pos.getZ();
         this.light = light;
         this.shaded = shaded;
-        this.modelData = Minecraft.getInstance().level.getModelData(pos);
+        if(Minecraft.getInstance().level != null) {
+            this.modelData = Minecraft.getInstance().level.getModelData(pos);
+        }
+        else{
+            this.modelData = null;
+        }
     }
 
     public boolean isShaded(){
@@ -69,7 +74,8 @@ public class AnimationBlockData {
     }
 
     public ModelData getModelData(){
-        return modelData;
+        if(modelData == null) return ModelData.EMPTY;
+        else return modelData;
     }
 
     public int getLightEmission(){
