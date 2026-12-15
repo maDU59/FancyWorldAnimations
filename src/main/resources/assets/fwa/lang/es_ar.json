@@ -23,6 +23,7 @@
     "fwa.config.category.redstone":"POLVO DE REDSTONE",
     "fwa.config.category.shulkerbox":"CAJAS DE SHULKER",
     "fwa.config.category.swinging":"ANIMACIONES DE BALANCEO",
+    "fwa.config.category.hanging_sign":"CARTELES COLGANTES",
 
     "fwa.config.option.mod_toggle.name":"Estado del mod",
     "fwa.config.option.animation_render_distance.name":"Distancia de renderizado de las animaciones activadas",
