@@ -174,9 +174,14 @@ public class FancyWorldAnimationsClient implements ClientModInitializer {
 
 		Animation animation = createAnimation(blockPos, type, startTick, oldIsOpen, newIsOpen, oldState, newState);
 		animation.setReverseCount(reverseCount);
-		Vec3 camPos = Minecraft.getInstance().gameRenderer.mainCamera().position();
-		if((!animation.hasInfiniteAnimation() && camPos.distanceToSqr(Vec3.atCenterOf(blockPos)) > Math.pow(SettingsManager.ANIMATION_RENDER_DISTANCE.getValue(), 2)) || camPos.distanceToSqr(Vec3.atCenterOf(blockPos)) > 10000*10000) return;
+		double distanceToPlayer = distanceToPlayer(blockPos);
+		if((!animation.hasInfiniteAnimation() && distanceToPlayer > Math.pow(SettingsManager.ANIMATION_RENDER_DISTANCE.getValue(), 2)) || distanceToPlayer > 10000*10000) return;
 		if (animation.isEnabled(newState)) animations.add(blockPos, animation);
+	}
+
+	private static double distanceToPlayer(BlockPos blockPos){
+		Vec3 camPos = Minecraft.getInstance().gameRenderer.mainCamera().position();
+		return camPos.distanceToSqr(Vec3.atCenterOf(blockPos));
 	}
 
 	public static double getPartialTick() {
