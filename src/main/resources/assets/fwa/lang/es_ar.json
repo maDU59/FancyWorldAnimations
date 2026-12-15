@@ -17,10 +17,10 @@
     "fwa.config.category.composter":"COMPOSTERAS",
     "fwa.config.category.tripwire_hook":"GANCHOS DE HILO",
     "fwa.config.category.vault":"ARCAS",
-    "fwa.config.category.lantern":"FAROLAS",
+    "fwa.config.category.lantern":"FAROLES",
     "fwa.config.category.chain":"CADENAS",
     "fwa.config.category.dripleaf":"PLANTAFORMAS",
-    "fwa.config.category.redstone":"POLVO DE REDSTONE",
+    "fwa.config.category.redstone":"CABLES DE REDSTONE",
     "fwa.config.category.shulkerbox":"CAJAS DE SHULKER",
     "fwa.config.category.swinging":"ANIMACIONES DE BALANCEO",
     "fwa.config.category.hanging_sign":"CARTELES COLGANTES",
@@ -36,7 +36,7 @@
     "fwa.config.option.chain_grounded.name":"No animar los tramos de cadena unidos al suelo",
     "fwa.config.option.split.name":"Método de división del modelo",
     "fwa.config.option.texture_change_time.name":"Tiempo de cambio de textura",
-    "fwa.config.option.override.name":"Forzar el estado de las cadenas si hay una farola en el extremo",
+    "fwa.config.option.override.name":"Sobrescribir el estado de las cadenas si hay un farol en el extremo",
     "fwa.config.option.swing_limit.name":"Limitar el balanceo de las cadenas a un ángulo determinado",
     "fwa.config.option.redstone.name":"Animar al recibir energía de redstone",
     "fwa.config.option.weather.name":"El clima afecta las animaciones de balanceo",
@@ -55,5 +55,5 @@
     "fwa.config.value.start":"Inicio",
     "fwa.config.value.end":"Fin",
 
-    "fwa.config.done":"Listo"
+    "fwa.config.done":"Aceptar"
 }
