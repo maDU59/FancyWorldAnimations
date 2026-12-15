@@ -28,7 +28,7 @@
     "fwa.config.option.mod_toggle.name":"Estado del mod",
     "fwa.config.option.animation_render_distance.name":"Distancia de renderizado de las animaciones activadas",
     "fwa.config.option.infinite_animation_render_distance.name":"Distancia de renderizado de las animaciones en reposo",
-    "fwa.config.option.shadow_animation_render_distance.name":"Multiplicador de distancia de renderizado de las sombras de las animaciones",
+    "fwa.config.option.shadow_animation_render_distance.name":"Multiplicador de la distancia de renderizado de las sombras de las animaciones",
     "fwa.config.option.state.name":"Estado de la animación",
     "fwa.config.option.easing.name":"Tipo de animación",
     "fwa.config.option.speed.name":"Multiplicador de velocidad de la animación",
