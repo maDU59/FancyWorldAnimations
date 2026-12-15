@@ -20,8 +20,8 @@ public class DefaultSwingDriver implements SwingDriver{
 
         this.updateWeatherEffect(deltaTime);
 
-        double posOffset = (position.getX() * 0.6f) + (position.getZ() * 0.6f);
-        double uniqueTime = ((float)nowTick + effects) * speed + posOffset;
+        double posOffset = (position.getX() * 0.6) + (position.getZ() * 0.6);
+        double uniqueTime = (nowTick + effects) * speed + posOffset;
 
         float intensity = SettingsManager.SWINGING_INTENSITY.getValue();
 
