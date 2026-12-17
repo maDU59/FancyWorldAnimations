@@ -15,18 +15,18 @@ public class BlackListOverrides {
     /*
      * Overrides the baked in blacklist in case of a compatibility layer being made
      * @param modId The ID of the mod for which to disable animations.
-     * @since 1.2.31
+     * @since 1.3.17
      */
-    public static void disableForMod(String modId){
+    public static void enableForMod(String modId){
         overridenMods.add(modId);
     }
 
     /*
      * Overrides the baked in blacklist in case of a compatibility layer being made
      * @param modId The ID of the block for which to disable animations.
-     * @since 1.2.31
+     * @since 1.3.17
      */
-    public static void disableForBlock(Identifier blockId){
+    public static void enableForBlock(Identifier blockId){
         overridenBlocks.add(blockId);
     }
 
