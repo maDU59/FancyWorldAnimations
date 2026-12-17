@@ -73,6 +73,7 @@ public class AnimationBlockData {
     }
 
     public void setRenderType(RenderType renderType){
+        if(renderType == null) this.renderTypes = ChunkRenderTypeSet.none();
         this.renderTypes = ChunkRenderTypeSet.of(renderType);
     }
 
