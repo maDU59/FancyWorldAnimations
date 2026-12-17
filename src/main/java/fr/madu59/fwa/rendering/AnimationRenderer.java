@@ -69,17 +69,20 @@ public class AnimationRenderer {
 
     public static void renderModel(PoseStack.Pose pose, BakedModel model, float a, float r, float g, float b, int light, AnimationBlockData blockData, RandomSource random, BlockState blockState){
         long seed = blockState.getSeed(blockData.getPos());
-        blockData.setRenderTypes(model.getRenderTypes(blockData.getBlockState(), level.random, blockData.getModelData()));
+        ChunkRenderTypeSet renderTypes = model.getRenderTypes(blockData.getBlockState(), level.random, blockData.getModelData());
         for (int j = 0; j < DIRECTIONS_WITH_NULL.length; j++){
             random.setSeed(seed);
-            List<BakedQuad> quads = model.getQuads(blockState, DIRECTIONS_WITH_NULL[j], random, blockData.getModelData(), null);
-            int n = quads.size();
-            if (n == 0) continue;
-            for (int k = 0; k < n; k++){
-                renderQuad(pose, quads.get(k), a, r, g, b, light, blockData);
+            for(RenderType renderType: renderTypes){
+                blockData.setRenderType(renderType);
+                List<BakedQuad> quads = model.getQuads(blockState, DIRECTIONS_WITH_NULL[j], random, blockData.getModelData(), renderType);
+                int n = quads.size();
+                if (n == 0) continue;
+                for (int k = 0; k < n; k++){
+                    renderQuad(pose, quads.get(k), a, r, g, b, light, blockData);
+                }
+                blockData.setRenderType(null);
             }
         }
-        blockData.setRenderTypes(null);
     }
 
     public static void renderQuads(PoseStack.Pose pose, BakedQuad[] quads, float a, float r, float g, float b, int light, AnimationBlockData blockData){
