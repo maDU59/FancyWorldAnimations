@@ -8,6 +8,9 @@
 
 # Patch 1:
 - Fixes a crash
-- 
+
 # Patch 2:
 - Fixes another crash
+
+# Patch 3:
+- Fixes FWA corrupting the Model Data for all chunks containing an animation

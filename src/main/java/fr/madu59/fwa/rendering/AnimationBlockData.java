@@ -2,6 +2,7 @@ package fr.madu59.fwa.rendering;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.ChunkRenderTypeSet;
 import net.minecraftforge.client.model.data.ModelData;
@@ -30,10 +31,11 @@ public class AnimationBlockData {
         this.light = light;
         this.shaded = shaded;
         if(Minecraft.getInstance().level != null) {
-            this.modelData = Minecraft.getInstance().level.getModelDataManager().getAt(pos);
+            BlockEntity be = state.hasBlockEntity() ? Minecraft.getInstance().level.getBlockEntity(pos) : null;
+            this.modelData = be != null ? be.getModelData() : ModelData.EMPTY;
         }
         else{
-            this.modelData = null;
+            this.modelData = ModelData.EMPTY;
         }
     }
 
