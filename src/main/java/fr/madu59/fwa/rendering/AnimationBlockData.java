@@ -1,6 +1,7 @@
 package fr.madu59.fwa.rendering;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -69,6 +70,10 @@ public class AnimationBlockData {
 
     public void setRenderTypes(ChunkRenderTypeSet renderTypes){
         this.renderTypes = renderTypes;
+    }
+
+    public void setRenderType(RenderType renderType){
+        this.renderTypes = ChunkRenderTypeSet.of(renderType);
     }
 
     public ChunkRenderTypeSet getRenderTypes(){
