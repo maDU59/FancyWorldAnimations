@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.object.book.BookModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.blockentity.EnchantTableRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +27,7 @@ public class LecternAnimation extends Animation {
     private final float hash;
     private Identifier textureId;
 
-    private static final Identifier BOOK_TEXTURE = Identifier.tryParse("minecraft:textures/entity/enchantment/enchanting_table_book.png");
+    private static final Identifier BOOK_TEXTURE = EnchantTableRenderer.BOOK_TEXTURE.texture();
 
     public LecternAnimation(BlockPos position, double startTick, boolean oldIsOpen, boolean newIsOpen, BlockState oldState, BlockState newState) {
         super(position, startTick, oldIsOpen, newIsOpen, oldState, newState);
