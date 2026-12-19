@@ -15,6 +15,7 @@ import fr.madu59.fwa.utils.Curves;
 import fr.madu59.fwa.utils.ModelSplitHelper;
 import fr.madu59.fwa.utils.ModelSplitHelper.FenceGate;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
@@ -24,11 +25,14 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
+import net.neoforged.neoforge.client.model.data.ModelData;
+
 public class FenceGateAnimation extends Animation{
 
     private RandomSource random;
     private BakedModel model;
-    private FenceGate fenceGate;
+    private List<FenceGate> fenceGates;
+    private List<RenderType> renderTypes;
     private Direction facing;
 
 
@@ -44,12 +48,19 @@ public class FenceGateAnimation extends Animation{
 
         facing = defaultState.getValue(BlockStateProperties.HORIZONTAL_FACING);
 
-        List<BakedQuad> quads = new ArrayList<>();
-        for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
-            random.setSeed(defaultState.getSeed(position));
-            quads.addAll(model.getQuads(defaultState, dir, random));
+        this.fenceGates = new ArrayList<>();
+        ModelData modelData = getAnimationBlockData().getModelData();
+        random.setSeed(defaultState.getSeed(position));
+        renderTypes = model.getRenderTypes(defaultState, random, modelData).asList();
+
+        for(RenderType renderType : renderTypes){
+            List<BakedQuad> quads = new ArrayList<>();
+            for(Direction dir : AnimationRenderer.DIRECTIONS_WITH_NULL){
+                random.setSeed(defaultState.getSeed(position));
+                quads.addAll(model.getQuads(defaultState, dir, random, modelData, renderType));
+            }
+            fenceGates.add(splitFenceGateQuads(quads, facing));
         }
-        fenceGate = splitFenceGateQuads(quads, facing);
     }
 
     @Override
@@ -91,7 +102,10 @@ public class FenceGateAnimation extends Animation{
 
         int light = getLight();
 
-        renderQuads(poseStack, fenceGate.postQuadList(), light);
+        for(int i = 0; i < renderTypes.size(); i++){
+            getAnimationBlockData().setRenderType(renderTypes.get(i));
+            renderQuads(poseStack, fenceGates.get(i).postQuadList(), light);
+        }
 
         boolean onAxisZ = (facing.getAxis() == Axis.Z);
         float leftPivotX = onAxisZ ? (1.0f / 16.0f) : 0.5f;
@@ -106,7 +120,10 @@ public class FenceGateAnimation extends Animation{
         poseStack.translate(leftPivotX, 0.0f, leftPivotZ);
         poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(leftAngle));
         poseStack.translate(-leftPivotX, 0.0f, -leftPivotZ);
-        renderQuads(poseStack, fenceGate.leftQuadList(), light);
+        for(int i = 0; i < renderTypes.size(); i++){
+            getAnimationBlockData().setRenderType(renderTypes.get(i));
+            renderQuads(poseStack, fenceGates.get(i).leftQuadList(), light);
+        }
 
         poseStack.translate(leftPivotX, 0.0f, leftPivotZ);
         poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-leftAngle));
@@ -115,7 +132,10 @@ public class FenceGateAnimation extends Animation{
         poseStack.translate(rightPivotX, 0.0f, rightPivotZ);
         poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(rightAngle));
         poseStack.translate(-rightPivotX, 0.0f, -rightPivotZ);
-        renderQuads(poseStack, fenceGate.rightQuadList(), light);
+        for(int i = 0; i < renderTypes.size(); i++){
+            getAnimationBlockData().setRenderType(renderTypes.get(i));
+            renderQuads(poseStack, fenceGates.get(i).rightQuadList(), light);
+        }
     }
 
     private void renderQuads(PoseStack poseStack, List<BakedQuad> quads, int light) {
