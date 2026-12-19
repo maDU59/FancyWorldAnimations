@@ -147,6 +147,8 @@ public class FancyWorldAnimationsClient{
 
 	public static void onBlockUpdate(BlockPos blockPos, BlockState oldState, BlockState newState, boolean propagateChain)
 	{
+		if(oldState.equals(newState)) return;
+
 		ClientLevel level = Minecraft.getInstance().level;
 		if(level == null || newState == null) return;
 
