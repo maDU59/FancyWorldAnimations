@@ -1,11 +1,9 @@
 {
     "mods":[
-        "copycats",
-        "create_connected",
-        "potioncauldron",
         "malisisdoorsreborn",
-        "outpostzero",
-        "snowrealmagic"
+        "snowrealmagic",
+        "potioncauldron",
+        "outpostzero"
     ],
     "blocks":[
         "create:train_door",

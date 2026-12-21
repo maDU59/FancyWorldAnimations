@@ -67,12 +67,13 @@ public class AnimationRenderer {
 
     public static void renderModel(PoseStack.Pose pose, BakedModel model, float a, float r, float g, float b, int light, AnimationBlockData blockData, RandomSource random, BlockState blockState){
         long seed = blockState.getSeed(blockData.getPos());
-        ChunkRenderTypeSet renderTypes = model.getRenderTypes(blockData.getBlockState(), level.random, blockData.getModelData());
+        ModelData modelData = blockData.getModelData(model);
+        ChunkRenderTypeSet renderTypes = model.getRenderTypes(blockData.getBlockState(), level.random, modelData);
         for (int j = 0; j < DIRECTIONS_WITH_NULL.length; j++){
             random.setSeed(seed);
             for(RenderType renderType: renderTypes){
                 blockData.setRenderType(renderType);
-                List<BakedQuad> quads = model.getQuads(blockState, DIRECTIONS_WITH_NULL[j], random, blockData.getModelData(), renderType);
+                List<BakedQuad> quads = model.getQuads(blockState, DIRECTIONS_WITH_NULL[j], random, modelData, renderType);
                 int n = quads.size();
                 if (n == 0) continue;
                 for (int k = 0; k < n; k++){
@@ -98,6 +99,15 @@ public class AnimationRenderer {
 
         if(!context.isShadow() && shouldBeCulled(pose, bakedQuad)) return;
 
+        if(bakedQuad.isTinted()){
+            int color = Minecraft.getInstance().getBlockColors().getColor(blockData.getBlockState(), Minecraft.getInstance().level, blockData.getPos(), bakedQuad.getTintIndex());
+            if(color != -1){
+                r = r * (float) (color >> 16 & 255) / 255.0F;
+                g = g * (float) (color >> 8 & 255) / 255.0F;
+                b = b * (float) (color & 255) / 255.0F;
+            }
+        }
+
         Vector3f dir = bakedQuad.getDirection().step();
         float shade = blockData.isShaded()? getShade(dir.x(), dir.y(), dir.z(), pose) : 1.0f;
         int color = FastColor.ARGB32.colorFromFloat(a,r*shade,g*shade,b*shade);
@@ -108,7 +118,7 @@ public class AnimationRenderer {
         } else {
             ChunkRenderTypeSet renderTypes = blockData.getRenderTypes();
             if(renderTypes == null){
-                renderTypes = Minecraft.getInstance().getBlockRenderer().getBlockModel(blockData.getBlockState()).getRenderTypes(blockData.getBlockState(), level.random, blockData.getModelData());
+                renderTypes = Minecraft.getInstance().getBlockRenderer().getBlockModel(blockData.getBlockState()).getRenderTypes(blockData.getBlockState(), level.random, blockData.getModelData(null));
             }
 
             if(renderTypes.contains(RenderType.translucent())){

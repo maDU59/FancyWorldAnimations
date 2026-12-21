@@ -49,7 +49,7 @@ public class FenceGateAnimation extends Animation{
         facing = defaultState.getValue(BlockStateProperties.HORIZONTAL_FACING);
 
         this.fenceGates = new ArrayList<>();
-        ModelData modelData = getAnimationBlockData().getModelData();
+        ModelData modelData = getAnimationBlockData().getModelData(model);
         random.setSeed(defaultState.getSeed(position));
         renderTypes = model.getRenderTypes(defaultState, random, modelData).asList();
 
