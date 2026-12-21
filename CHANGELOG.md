@@ -1,3 +1,4 @@
 # What's new:
-- Improved the naming of an API method
-- Improved animation rendering on Forge / Neoforge
+- Improved compatibility with modded blocks on Neoforge
+- Improved animation tinting
+- Fixed compatibility with Create Framed

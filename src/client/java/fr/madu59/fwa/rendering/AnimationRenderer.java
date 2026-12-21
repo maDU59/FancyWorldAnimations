@@ -1,6 +1,5 @@
 package fr.madu59.fwa.rendering;
 
-import java.lang.Math;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -14,6 +13,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import fr.madu59.fwa.compat.ModCompat;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -88,6 +88,19 @@ public class AnimationRenderer {
         }
 
         if(!context.isShadow() && shouldBeCulled(pose, bakedQuad)) return;
+
+        if(bakedQuad.materialInfo().isTinted()){
+            List<BlockTintSource> tintSources = Minecraft.getInstance().getBlockColors().getTintSources(blockData.getBlockState());
+            int index = bakedQuad.materialInfo().tintIndex();
+            if (index >= 0 && index < tintSources.size()) {
+                int color = tintSources.get(index).colorInWorld(blockData.getBlockState(), Minecraft.getInstance().level, blockData.getPos());
+                if (color != -1) {
+                    r = r * (float) (color >> 16 & 255) / 255.0F;
+                    g = g * (float) (color >> 8 & 255) / 255.0F;
+                    b = b * (float) (color & 255) / 255.0F;
+                }
+            }
+        }
 
         Vector3fc dir = bakedQuad.direction().getUnitVec3f();
         float shade = blockData.isShaded()? getShade(dir.x(), dir.y(), dir.z(), pose) : 1.0f;
