@@ -107,18 +107,7 @@ public class LayeredCauldronAnimation extends Animation{
             String path = quad.getSprite().contents().name().getPath();
             String last = path.split("/")[path.split("/").length-1];
             if ((path.contains("cauldron") && !last.contains("liquid") && !last.contains("water")) != wantLiquid){
-                float r = 1.0f, g = 1.0f, b = 1.0f;
-
-                if (quad.isTinted()) {
-                    int color = Minecraft.getInstance().getBlockColors().getColor(newBlockState, Minecraft.getInstance().level, position, quad.getTintIndex());
-                    if(color != -1){
-                        r = (float) (color >> 16 & 255) / 255.0F;
-                        g = (float) (color >> 8 & 255) / 255.0F;
-                        b = (float) (color & 255) / 255.0F;
-                    }
-                }
-
-                AnimationRenderer.renderQuad(pose, quad, 1.0f, r, g, b, light, getAnimationBlockData());
+                AnimationRenderer.renderQuad(pose, quad, 1.0f, 1.0f, 1.0f, 1.0f, light, getAnimationBlockData());
             }
         }
     }

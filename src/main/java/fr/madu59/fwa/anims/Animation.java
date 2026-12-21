@@ -28,7 +28,6 @@ public class Animation {
     protected final BlockState defaultState;
     protected final BlockState oldState;
     protected final BlockState newState;
-    protected final RenderType renderType;
     protected double toRemoveTick = 0.0;
     protected int reverseCount = 0;
     protected boolean toRemove = false;
@@ -50,7 +49,6 @@ public class Animation {
         this.newIsOpen = newIsOpen;
         this.oldState = oldState;
         this.newState = newState;
-        this.renderType = getRenderType(newState);
         this.defaultAnimationBlockData = new AnimationBlockData(defaultState, position, getLight());
         updateBoundingBox();
         updateModel();
@@ -58,11 +56,6 @@ public class Animation {
 
     public void updateModel(){
 
-    }
-
-    public RenderType getRenderType(BlockState state){
-        RenderType renderType = ItemBlockRenderTypes.getChunkRenderType(state);
-      return renderType == RenderType.translucent() ? RenderType.translucentMovingBlock() : RenderType.cutoutMipped();
     }
 
     public boolean isUnique() {
@@ -178,10 +171,6 @@ public class Animation {
     }
 
     public void render(AnimationRenderingContext context) {
-    }
-
-    protected VertexConsumer getBuffer(AnimationRenderingContext context){
-        return context.getBufferSource().getBuffer(this.renderType);
     }
 
     protected VertexConsumer getBuffer(AnimationRenderingContext context, RenderType renderType){

@@ -2,6 +2,7 @@ package fr.madu59.fwa.rendering;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,7 +18,7 @@ public class AnimationBlockData {
     private final int light;
     private final boolean shaded;
     private ChunkRenderTypeSet renderTypes = null;
-    private final ModelData modelData;
+    private final ModelData beModelData;
 
     public AnimationBlockData(BlockState state, BlockPos pos, int light){
         this(state, pos, light, true);
@@ -32,11 +33,11 @@ public class AnimationBlockData {
         this.light = light;
         this.shaded = shaded;
         if(Minecraft.getInstance().level != null) {
-            BlockEntity be = state.hasBlockEntity() ? Minecraft.getInstance().level.getBlockEntity(pos) : null;
-            this.modelData = be != null ? be.getModelData() : ModelData.EMPTY;
+            BlockEntity be = Minecraft.getInstance().level.getBlockEntity(pos);
+            this.beModelData = be != null ? be.getModelData() : ModelData.EMPTY;
         }
         else{
-            this.modelData = ModelData.EMPTY;
+            this.beModelData = ModelData.EMPTY;
         }
     }
 
@@ -81,12 +82,12 @@ public class AnimationBlockData {
         return renderTypes;
     }
 
-    public ModelData getModelData(){
-        if(modelData == null) return ModelData.EMPTY;
-        else return modelData;
+    public ModelData getModelData(BakedModel model){
+        if(model == null) return beModelData;
+        else return model.getModelData(Minecraft.getInstance().level, pos, state, beModelData);
     }
 
     public int getLightEmission(){
-        return state.getLightEmission();
+        return state.getLightEmission(Minecraft.getInstance().level, pos);
     }
 }
