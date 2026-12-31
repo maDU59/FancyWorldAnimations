@@ -89,11 +89,8 @@ public class Animation {
     }
 
     public BlockStateModel getStaticModel(BlockStateModel originalModel) {
-        if(staticModel == null) {
-            staticModel = createStaticModel(originalModel);
-            if(staticModel != originalModel) editedStaticModel = true;
-        }
-        return staticModel;
+        staticModel = createStaticModel(originalModel);
+        editedStaticModel = staticModel != originalModel;
     }
 
     protected BlockStateModel createStaticModel(BlockStateModel originalModel) {
