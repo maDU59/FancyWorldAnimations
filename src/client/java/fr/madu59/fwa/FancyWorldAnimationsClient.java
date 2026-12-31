@@ -93,7 +93,7 @@ public class FancyWorldAnimationsClient implements ClientModInitializer {
 	private static final Map<Block, FancyWorldAnimationsClient.Type> typeOfCache = new ConcurrentHashMap<>();
 	public static final Animations animations = new Animations();
 	private static long startingTime = System.nanoTime();
-	private static long timer = 0;
+	private static volatile long timer = 0;
 
 	@Override
 	public void onInitializeClient() {
@@ -406,8 +406,11 @@ public class FancyWorldAnimationsClient implements ClientModInitializer {
 	{
 		Animation animation = animations.getAt(pos);
 		if (animation != null) {
-			if(animation.isForRemoval()) animation.approveRemoval(getPartialTick());
-			if(!animation.isForRemoval()  && SettingsManager.MOD_TOGGLE.getValue()) {
+			if (animation.isForRemoval()) {
+				animation.approveRemoval(getPartialTick());
+				return original;
+			}
+			if (SettingsManager.MOD_TOGGLE.getValue()) {
 				return animation.getStaticModel(original);
 			}
 		}

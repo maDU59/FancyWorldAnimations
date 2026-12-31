@@ -25,14 +25,13 @@ public class Animation {
     protected final BlockState oldState;
     protected final BlockState newState;
     protected int reverseCount = 0;
-    protected boolean toRemove = false;
-    protected double toRemoveTick = 0;
-    protected boolean removalApproved = false;
+    protected volatile boolean toRemove = false;
+    protected volatile double toRemoveTick = 0;
+    protected volatile boolean removalApproved = false;
     protected AABB boundingBox;
     protected int cachedLight = -1;
     private SwingDriver swingDriver = null;
-    private BlockStateModel staticModel = null;
-    private boolean editedStaticModel = false;
+    private volatile boolean editedStaticModel = false;
 
     protected boolean isOcclusionCulled = false;
     protected AnimationBlockData defaultAnimationBlockData;
@@ -89,11 +88,11 @@ public class Animation {
     }
 
     public BlockStateModel getStaticModel(BlockStateModel originalModel) {
-        if(staticModel == null) {
-            staticModel = createStaticModel(originalModel);
-            if(staticModel != originalModel) editedStaticModel = true;
+        BlockStateModel model = createStaticModel(originalModel);
+        if (model != originalModel && !editedStaticModel) {
+            editedStaticModel = true;
         }
-        return staticModel;
+        return model;
     }
 
     protected BlockStateModel createStaticModel(BlockStateModel originalModel) {

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 
@@ -42,7 +43,7 @@ public class AnimationRenderer {
     private static final Map<RenderType, QuadBatch> buffers = new HashMap<>();
     private static AnimationRenderingContext context;
 
-    private static final Matrix4f SHRINK_MATRIX = new Matrix4f()
+    private static final Matrix4fc SHRINK_MATRIX = new Matrix4f()
     .translation(0.5f, 0.5f, 0.5f)
     .scale(0.0002f)
     .translate(-0.5f, -0.5f, -0.5f);
@@ -209,7 +210,10 @@ public class AnimationRenderer {
     }
 
     public static BlockStateModel getInvisibleModel(BlockStateModel originalModel, BlockState state){
-        return (originalModel != null && originalModel instanceof InvisibleModel ? originalModel : new InvisibleModel(originalModel));
+        if (originalModel == null || originalModel instanceof InvisibleModel) {
+            return originalModel;
+        }
+        return new InvisibleModel(originalModel);
     }
 
     private static Vector3fc scaleVertex(Vector3fc position) {
@@ -236,7 +240,7 @@ public class AnimationRenderer {
 
             for(int i = start; i < end; i++) {
                 BlockStateModelPart part = parts.get(i);
-                if (!(part instanceof InvisibleBlockStateModelPart)) {
+                if (part != null && !(part instanceof InvisibleBlockStateModelPart)) {
                     parts.set(i, new InvisibleBlockStateModelPart(part));
                 }
             }
@@ -255,8 +259,9 @@ public class AnimationRenderer {
     }
 
     private static final class InvisibleBlockStateModelPart implements BlockStateModelPart {
+        private static final int DIRECTION_COUNT = Direction.values().length;
         private final BlockStateModelPart part;
-        private final Map<Direction, List<BakedQuad>> directions = new HashMap<Direction, List<BakedQuad>>();
+        private final AtomicReferenceArray<List<BakedQuad>> directions = new AtomicReferenceArray<>(DIRECTION_COUNT + 1);
 
         private InvisibleBlockStateModelPart(BlockStateModelPart originalPart) {
             this.part = originalPart;
@@ -264,7 +269,13 @@ public class AnimationRenderer {
 
         @Override
         public List<BakedQuad> getQuads(Direction direction) {
-            return this.directions.computeIfAbsent(direction, (k) -> scaleQuads(this.part.getQuads(k)));
+            int index = direction == null ? DIRECTION_COUNT : direction.ordinal();
+            List<BakedQuad> cached = this.directions.get(index);
+            if (cached != null) {
+                return cached;
+            }
+            List<BakedQuad> scaled = scaleQuads(this.part.getQuads(direction));
+            return this.directions.compareAndSet(index, null, scaled) ? scaled : this.directions.get(index);
         }
 
         @Override
@@ -283,8 +294,8 @@ public class AnimationRenderer {
         }
 
         private static List<BakedQuad> scaleQuads(List<BakedQuad> quads) {
-            if (quads.isEmpty()) {
-                return quads;
+            if (quads == null || quads.isEmpty()) {
+                return quads == null ? List.of() : quads;
             } else {
                 List<BakedQuad> scaledQuads = new ArrayList<BakedQuad>(quads.size());
 
