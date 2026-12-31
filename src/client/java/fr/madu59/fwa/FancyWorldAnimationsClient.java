@@ -103,7 +103,7 @@ public class FancyWorldAnimationsClient implements ClientModInitializer {
             animations.clear();
         });
 		ClientLifecycleEvents.CLIENT_STARTED.register(_ -> {
-            ModCompat.init(); 
+            ModCompat.init();
         });
 		ClientChunkEvents.CHUNK_UNLOAD.register((level, chunk) -> {
 			animations.removeChunk(chunk);
@@ -126,7 +126,7 @@ public class FancyWorldAnimationsClient implements ClientModInitializer {
 
 	public static void onBlockUpdate(BlockPos blockPos, BlockState oldState, BlockState newState, boolean propagateChain)
 	{
-		if(oldState != null && oldState.equals(newState)) return;
+		if(oldState != null && oldState.equals(newState) && propagateChain) return;
 
 		ClientLevel level = Minecraft.getInstance().level;
 		if(level == null || newState == null) return;

@@ -15,18 +15,14 @@ import fr.madu59.fwa.compat.ModCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.CardinalLighting;
-import net.minecraft.world.level.block.state.BlockState;
 import org.joml.*;
 
 public class AnimationRenderer {
@@ -41,11 +37,6 @@ public class AnimationRenderer {
     };
     private static final Map<RenderType, QuadBatch> buffers = new HashMap<>();
     private static AnimationRenderingContext context;
-
-    private static final Matrix4f SHRINK_MATRIX = new Matrix4f()
-    .translation(0.5f, 0.5f, 0.5f)
-    .scale(0.0002f)
-    .translate(-0.5f, -0.5f, -0.5f);
 
     public static void prepareFrame(AnimationRenderingContext context){
         if(!context.isShadow()){
@@ -206,94 +197,5 @@ public class AnimationRenderer {
 
         float d = s2 * (dirX * x0 + dirY * y0 + dirZ * z0) + (dirX * ux + dirY * uy + dirZ * uz);
         return d > 0f;
-    }
-
-    public static BlockStateModel getInvisibleModel(BlockStateModel originalModel, BlockState state){
-        return (originalModel != null && originalModel instanceof InvisibleModel ? originalModel : new InvisibleModel(originalModel));
-    }
-
-    private static Vector3fc scaleVertex(Vector3fc position) {
-        return SHRINK_MATRIX.transformPosition(new Vector3f(position));
-    }
-
-    private static BakedQuad scaleQuad(BakedQuad quad) {
-        return new BakedQuad(scaleVertex(quad.position0()), scaleVertex(quad.position1()), scaleVertex(quad.position2()), scaleVertex(quad.position3()), quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), quad.materialInfo());
-    }
-
-    private static class InvisibleModel implements BlockStateModel{
-
-        private final BlockStateModel model;
-
-        public InvisibleModel(BlockStateModel model) {
-            this.model = model;
-        }
-
-        @Override
-        public void collectParts(RandomSource random, List<BlockStateModelPart> parts) {
-            int start = parts.size();
-            this.model.collectParts(random, parts);
-            int end = parts.size();
-
-            for(int i = start; i < end; i++) {
-                BlockStateModelPart part = parts.get(i);
-                if (!(part instanceof InvisibleBlockStateModelPart)) {
-                    parts.set(i, new InvisibleBlockStateModelPart(part));
-                }
-            }
-
-        }
-
-        @Override
-        public Material.Baked particleMaterial() {
-            return this.model.particleMaterial();
-        }
-
-        @Override
-        public int materialFlags() {
-            return this.model.materialFlags();
-        }
-    }
-
-    private static final class InvisibleBlockStateModelPart implements BlockStateModelPart {
-        private final BlockStateModelPart part;
-        private final Map<Direction, List<BakedQuad>> directions = new HashMap<Direction, List<BakedQuad>>();
-
-        private InvisibleBlockStateModelPart(BlockStateModelPart originalPart) {
-            this.part = originalPart;
-        }
-
-        @Override
-        public List<BakedQuad> getQuads(Direction direction) {
-            return this.directions.computeIfAbsent(direction, (k) -> scaleQuads(this.part.getQuads(k)));
-        }
-
-        @Override
-        public boolean useAmbientOcclusion() {
-            return false;
-        }
-
-        @Override
-        public Material.Baked particleMaterial() {
-            return this.part.particleMaterial();
-        }
-
-        @Override
-        public int materialFlags() {
-            return this.part.materialFlags();
-        }
-
-        private static List<BakedQuad> scaleQuads(List<BakedQuad> quads) {
-            if (quads.isEmpty()) {
-                return quads;
-            } else {
-                List<BakedQuad> scaledQuads = new ArrayList<BakedQuad>(quads.size());
-
-                for(BakedQuad quad : quads) {
-                    scaledQuads.add(scaleQuad(quad));
-                }
-
-                return scaledQuads;
-            }
-        }
     }
 }

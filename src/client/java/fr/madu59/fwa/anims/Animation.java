@@ -5,6 +5,7 @@ import fr.madu59.fwa.api.animations.SwingDrivers;
 import fr.madu59.fwa.rendering.AnimationBlockData;
 import fr.madu59.fwa.rendering.AnimationRenderer;
 import fr.madu59.fwa.rendering.AnimationRenderingContext;
+import fr.madu59.fwa.rendering.model.InvisibleModel;
 import fr.madu59.fwa.utils.Curves;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -91,10 +92,11 @@ public class Animation {
     public BlockStateModel getStaticModel(BlockStateModel originalModel) {
         staticModel = createStaticModel(originalModel);
         editedStaticModel = staticModel != originalModel;
+        return  staticModel;
     }
 
     protected BlockStateModel createStaticModel(BlockStateModel originalModel) {
-        return AnimationRenderer.getInvisibleModel(originalModel, newState);
+        return InvisibleModel.getInvisibleModel(originalModel, newState);
     }
 
     public boolean isEditedStaticModel() {
